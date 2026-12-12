@@ -364,15 +364,15 @@ html,body{max-width:100%;overflow-x:hidden}
 
 
 /* Box cambio COP/EUR (nell'hero, sotto il testo) */
-.fx-hero{display:block;width:100%;max-width:300px;margin:0;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.93);box-shadow:0 4px 14px rgba(0,0,0,.25);color:#1b2a3a}
-.fx-title{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
+.fx-hero{display:block;width:100%;max-width:236px;margin:0;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.93);box-shadow:0 4px 14px rgba(0,0,0,.25);color:#1b2a3a}
+.fx-title{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
 .fx-row{display:flex;gap:6px;align-items:flex-end}
 .fx-row label{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b6b7a}
 .fx-hero input{font:inherit;font-size:14px;font-weight:700;color:#1b2a3a;padding:5px 8px;border:1px solid #d6dde3;border-radius:8px;background:#fff;width:100%;box-sizing:border-box}
 .fx-eq{font-size:15px;font-weight:800;color:var(--jade);padding-bottom:5px}
 .fx-rate{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:11.5px;font-weight:600;color:#1b2a3a}
 .fx-rate input{width:62px;font-size:12px;padding:3px 6px}
-.fx-rate small{font-weight:400;color:#5b6b7a;font-size:10.5px}
+.fx-rate small{display:none}
 @media(max-width:520px){.fx-hero{max-width:none}}
 
 /* Pulsante lingua IT / ES (Google Translate) */
@@ -381,6 +381,7 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:600px){.lang-btn{font-size:12px;padding:6px 11px}}
 .brandbar{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:14px!important}
 .hero .brandbar{align-items:flex-start!important}
+@media(min-width:900px){.hero-body{margin-top:12px}}
 .goog-te-banner-frame,#goog-gt-tt,.goog-tooltip{display:none!important}body{top:0!important}
 
 /* Route legs inside Day-by-Day timeline */
