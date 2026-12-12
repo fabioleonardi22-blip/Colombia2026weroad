@@ -664,6 +664,7 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
     <section class="home-section">
       <div class="home-section-head"><div><h3>Tredici giorni</h3><p class="section-sub">Tocca un giorno per aprire immediatamente programma, note e Google Maps.</p></div></div>
       <div class="day-cards" id="homeDayCards"></div>
+      <button type="button" class="mp-open" id="mpOpen" onclick="mpOpen()"><span>💶</span><b>Money Pot</b><small>Cassa comune · area riservata</small></button>
       <div style="overflow-x:auto;margin-top:20px"><table class="quickview-table"><tr><th>Day</th><th>Data</th><th>Destinazione</th><th>Focus</th></tr><tbody id="quickviewBody"></tbody></table></div>
     </section>
 
@@ -1546,6 +1547,139 @@ selectTab = function(id){
   },120);
 };
 
+</script>
+
+<style>
+/* Money Pot */
+.mp-open{display:flex;align-items:center;gap:10px;margin-top:14px;width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;text-align:left;color:var(--text);transition:.18s}
+.mp-open:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,42,61,.12)}
+.mp-open span{font-size:22px}.mp-open b{font-size:16px}.mp-open small{margin-left:auto;color:var(--text-soft)}
+#mpOverlay{display:none;position:fixed;inset:0;z-index:9999;background:rgba(9,26,38,.6);overflow:auto;-webkit-overflow-scrolling:touch}
+#mpOverlay.open{display:block}
+.mp-sheet{background:#fff;max-width:900px;margin:20px auto;border-radius:16px;padding:22px;position:relative}
+.mp-close{position:absolute;top:12px;right:14px;border:0;background:var(--sand);border-radius:999px;width:36px;height:36px;font-size:18px;cursor:pointer}
+.mp-sheet h2{margin:0 0 4px;font-size:26px;text-align:center}
+.mp-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0 14px;font-size:15px}
+.mp-lock{text-align:center;padding:30px 10px}
+.mp-lock p{color:var(--text-soft);margin:6px 0 16px}
+#mpGoogleBtn{display:flex;justify-content:center}
+.mp-err{color:var(--coral-deep);margin-top:12px;font-size:14px}
+.mp-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.mp-table th,.mp-table td{border:1.5px solid #111;padding:0}
+.mp-table th{font-size:13px;padding:8px 6px;background:#fff;text-align:center}
+.mp-table th small{display:block;font-weight:400;color:var(--text-soft)}
+.mp-table col.c-d{width:19%}.mp-table col.c-i,.mp-table col.c-e{width:19%}.mp-table col.c-t{width:43%}
+.mp-table input{width:100%;border:0;background:transparent;padding:9px 6px;font:inherit;font-size:16px;outline:none;min-width:0}
+.mp-table input:focus{background:#fff8e6}
+.mp-table td.n input{text-align:right}
+.mp-table tfoot td{background:var(--sand);font-weight:700;padding:9px 8px}
+.mp-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mp-bar button,.mp-bar select{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font:inherit;font-size:15px;cursor:pointer}
+.mp-bar .primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+.mp-status{margin-left:auto;font-size:13px;color:var(--text-soft)}
+@media(max-width:640px){.mp-sheet{margin:0;border-radius:0;min-height:100%;padding:16px 10px}.mp-table th{font-size:11px}.mp-table input{padding:9px 3px;font-size:16px}}
+@media print{body>*:not(#mpOverlay){display:none!important}#mpOverlay{position:static;background:#fff;display:block!important}.mp-sheet{margin:0;max-width:none;padding:0}.mp-close,.mp-bar{display:none!important}}
+</style>
+<div id="mpOverlay" aria-hidden="true">
+  <div class="mp-sheet">
+    <button class="mp-close" onclick="mpClose()" aria-label="Chiudi">✕</button>
+    <h2>Money Pot</h2>
+    <div id="mpLock" class="mp-lock">
+      <p>Area riservata al coordinatore. Accedi con Google per aprire la cassa comune.</p>
+      <div id="mpGoogleBtn"></div>
+      <div class="mp-err" id="mpErr"></div>
+    </div>
+    <div id="mpApp" style="display:none">
+      <div class="mp-meta"><span><b>Destination:</b> Colombia</span><span><b>Coordinator:</b> Fabio Leonardi</span></div>
+      <table class="mp-table">
+        <colgroup><col class="c-d"><col class="c-i"><col class="c-e"><col class="c-t"></colgroup>
+        <thead><tr><th>Date</th><th>Income<small>(money given by pax)</small></th><th>Expenses<small>(what did you spent)</small></th><th>Details<small>(activity)</small></th></tr></thead>
+        <tbody id="mpBody"></tbody>
+        <tfoot><tr><td>Totale</td><td class="n" id="mpTotI" style="text-align:right"></td><td class="n" id="mpTotE" style="text-align:right"></td><td id="mpBal"></td></tr></tfoot>
+      </table>
+      <div class="mp-bar">
+        <button onclick="mpAddRows(5)">+ 5 righe</button>
+        <select id="mpCur" onchange="mpChange()"><option value="EUR">€ Euro</option><option value="COP">COP</option></select>
+        <button onclick="window.print()">🖨️ Stampa</button>
+        <button onclick="mpLogout()">Esci</button>
+        <span class="mp-status" id="mpStatus"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+(function(){
+  var CLIENT_ID='INSERISCI_CLIENT_ID.apps.googleusercontent.com';
+  var token=null, rows=[], saveT=null, ready=false;
+  var $=function(i){return document.getElementById(i)};
+  function api(method,body){
+    return fetch('/api/moneypot',{method:method,headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  }
+  function num(v){v=String(v||'').trim();if(v.indexOf(',')>-1)v=v.replace(/\./g,'').replace(',','.');else if(!/^\d+\.\d{1,2}$/.test(v))v=v.replace(/\./g,'');var n=parseFloat(v);return isNaN(n)?0:n}
+  function fmt(n){var c=$('mpCur').value;return n.toLocaleString('it-IT',{style:'currency',currency:c,maximumFractionDigits:c==='COP'?0:2})}
+  function render(){
+    var b=$('mpBody');b.innerHTML='';
+    rows.forEach(function(r,idx){
+      var tr=document.createElement('tr');
+      [['d','text',''],['i','text','n'],['e','text','n'],['t','text','']].forEach(function(c){
+        var td=document.createElement('td');td.className=c[2];
+        var inp=document.createElement('input');inp.value=r[c[0]]||'';
+        if(c[0]==='i'||c[0]==='e')inp.setAttribute('inputmode','decimal');
+        if(c[0]==='d')inp.setAttribute('placeholder','gg/mm');
+        inp.addEventListener('input',function(){rows[idx][c[0]]=inp.value;totals();mpChange()});
+        td.appendChild(inp);tr.appendChild(td);
+      });
+      b.appendChild(tr);
+    });
+    totals();
+  }
+  function totals(){
+    var i=0,e=0;rows.forEach(function(r){i+=num(r.i);e+=num(r.e)});
+    $('mpTotI').textContent=fmt(i);$('mpTotE').textContent=fmt(e);
+    $('mpBal').textContent='Saldo cassa: '+fmt(i-e);
+  }
+  window.mpAddRows=function(n){for(var k=0;k<n;k++)rows.push({d:'',i:'',e:'',t:''});render();};
+  window.mpChange=function(){
+    if(!ready)return;$('mpStatus').textContent='Modifiche non salvate…';
+    clearTimeout(saveT);saveT=setTimeout(save,900);
+  };
+  function save(){
+    api('PUT',{rows:rows,currency:$('mpCur').value}).then(function(r){
+      if(r.status===401){lock('Sessione scaduta: accedi di nuovo.');return}
+      return r.json().then(function(j){$('mpStatus').textContent=j.ok?'✓ Salvato':'Errore di salvataggio'});
+    }).catch(function(){$('mpStatus').textContent='Errore di rete: non salvato'});
+  }
+  function lock(msg){
+    token=null;ready=false;try{sessionStorage.removeItem('mpTok')}catch(e){}
+    $('mpApp').style.display='none';$('mpLock').style.display='block';$('mpErr').textContent=msg||'';
+  }
+  function load(){
+    api('GET').then(function(r){
+      if(r.status===401){lock('Questo account non è autorizzato.');return}
+      return r.json().then(function(j){
+        rows=(j.rows||[]);while(rows.length<21)rows.push({d:'',i:'',e:'',t:''});
+        $('mpCur').value=j.currency==='COP'?'COP':'EUR';
+        $('mpLock').style.display='none';$('mpApp').style.display='block';
+        ready=true;render();$('mpStatus').textContent='';
+      });
+    }).catch(function(){lock('Errore di rete, riprova.')});
+  }
+  function onCred(resp){token=resp.credential;try{sessionStorage.setItem('mpTok',token)}catch(e){}load()}
+  function initG(){
+    if(!window.google||!google.accounts){setTimeout(initG,300);return}
+    google.accounts.id.initialize({client_id:CLIENT_ID,callback:onCred,hd:undefined});
+    google.accounts.id.renderButton($('mpGoogleBtn'),{theme:'outline',size:'large',text:'signin_with',locale:'it'});
+  }
+  window.mpOpen=function(){
+    $('mpOverlay').classList.add('open');document.body.style.overflow='hidden';
+    initG();
+    var t=null;try{t=sessionStorage.getItem('mpTok')}catch(e){}
+    if(t&&!token){token=t;load()}
+  };
+  window.mpClose=function(){$('mpOverlay').classList.remove('open');document.body.style.overflow=''};
+  window.mpLogout=function(){if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();lock('')};
+})();
 </script>
 </body>
 </html>
