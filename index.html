@@ -664,6 +664,7 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
     <section class="home-section">
       <div class="home-section-head"><div><h3>Tredici giorni</h3><p class="section-sub">Tocca un giorno per aprire immediatamente programma, note e Google Maps.</p></div></div>
       <div class="day-cards" id="homeDayCards"></div>
+      <a class="mp-open" href="https://claude.ai/artifact/FJZYn1evQrAUVwqXiEVQ8w" target="_blank" rel="noopener"><span>💶</span><b>Money Pot</b><small>Cassa comune · accesso riservato</small></a>
       <div style="overflow-x:auto;margin-top:20px"><table class="quickview-table"><tr><th>Day</th><th>Data</th><th>Destinazione</th><th>Focus</th></tr><tbody id="quickviewBody"></tbody></table></div>
     </section>
 
@@ -1547,5 +1548,10 @@ selectTab = function(id){
 };
 
 </script>
+<style>
+.mp-open{display:flex;align-items:center;gap:10px;margin-top:14px;width:100%;box-sizing:border-box;border:1px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--text);transition:.18s}
+.mp-open:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,42,61,.12)}
+.mp-open span{font-size:22px}.mp-open b{font-size:16px}.mp-open small{margin-left:auto;color:var(--text-soft)}
+</style>
 </body>
 </html>
