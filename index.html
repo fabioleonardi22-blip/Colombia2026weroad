@@ -362,6 +362,22 @@ html,body{max-width:100%;overflow-x:hidden}
 .timeline .desc .step-maps a.alt{background:#fff;color:var(--jade)!important;border:1px solid rgba(47,143,107,.45);box-shadow:none}
 @media (max-width:640px){.timeline .desc .step-maps a{display:flex;width:100%;justify-content:center;padding:10px 12px}}
 
+
+/* Box cambio COP/EUR */
+.fx-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.fx-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+.fx-row label,.fx-rate{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft)}
+.fx-row label{flex:1;min-width:130px}
+.fx-card input{font:inherit;font-size:18px;font-weight:700;color:var(--navy);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.fx-eq{font-size:22px;font-weight:800;color:var(--jade);padding-bottom:9px}
+.fx-rate{flex-direction:row;align-items:center;flex-wrap:wrap;margin-top:14px;text-transform:none;letter-spacing:0;font-size:14px}
+.fx-rate input{width:110px;font-size:15px;padding:7px 10px}
+.fx-rate small{flex-basis:100%;font-weight:400;color:var(--text-soft);font-size:12px}
+.fx-table{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.fx-table div{background:rgba(217,164,65,.10);border:1px solid rgba(217,164,65,.3);border-radius:10px;padding:9px 10px;font-size:13px;text-align:center}
+.fx-table b{display:block;color:#6b4d10}
+@media(max-width:520px){.fx-table{grid-template-columns:repeat(2,1fr)}.fx-eq{display:none}}
+
 /* Route legs inside Day-by-Day timeline */
 .route-leg{margin:12px 0 16px 0;position:relative}
 .route-leg-line{height:12px;border-left:2px dashed rgba(47,143,107,.45);margin-left:13px}
@@ -654,6 +670,20 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
       <div class="money-grid"><div class="money-card"><b>50.000 COP / pax</b><span>Tassa di soggiorno a Leticia</span></div><div class="money-card"><b>≈ 153.000 COP / pax</b><span>Tarjeta de Turismo · San Andrés (tariffa 2026, da riconfermare a gennaio)</span></div></div>
     </section>
 
+
+    <section class="home-section" id="fxSection">
+      <div class="home-section-head"><div><h3>Cambio peso colombiano ⇄ euro</h3><p class="section-sub">Valore indicativo: il tasso cambia ogni giorno. Aggiornalo con quello che vedi su Wise, Revolut o all'ATM.</p></div></div>
+      <div class="fx-card">
+        <div class="fx-row">
+          <label>Euro<input id="fxEur" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
+          <span class="fx-eq">=</span>
+          <label>Pesos (COP)<input id="fxCop" type="number" inputmode="decimal" min="0" step="any" value="360000"></label>
+        </div>
+        <label class="fx-rate">1 € =<input id="fxRate" type="number" inputmode="decimal" min="1" step="any" value="3600"> COP <small>(tasso indicativo di dicembre 2026, da verificare prima di partire)</small></label>
+        <div class="fx-table" id="fxTable"></div>
+      </div>
+    </section>
+
     <div class="note-box">🧭 Gli orari di voli e transfer vanno sempre riconfermati con la DMC prima della partenza. Il programma può subire variazioni per voli, meteo, condizioni della strada e disponibilità delle attività.</div>
   </div>
 
@@ -901,7 +931,8 @@ const DAYS = [
   },
   {
     id:7, date:"2 gen", dest:"Medellín", focus:"Salento → Medellín + Comuna 13", map:"Comuna 13, Medellin, Colombia",
-    scheduleDetails:{"04:30–05:00":"TRANSFER SALENTO – MEDELLÍN\nÈ il trasferimento più lungo: partenza indicativa tra le 4:30 e le 5:00 per arrivare a Medellín verso le 11:00, dopo circa 6 ore di viaggio.","12:00–13:00":"PRANZO\nMeglio un pranzo veloce al Mercado de la Playa, mercato gastronomico con hamburger, pizza, carne e insalate. In alternativa, se vicino all’hotel, Restaurante Hacienda La Strada.","14:00–17:00":"TOUR DELLA COMUNA 13\nMeeting point: stazione metro San Javier, uscita B.\nOrario: 13:30. Durata: 2 ore e 30 minuti.\nPrezzo: 41.000 COP a persona.\nInclude: tour guidato e trasporto in autobus.","17:30–19:00":"ALTRE ATTIVITÀ POSSIBILI (DA PRENOTARE)\n• Free tour del Poblado.\n• Free tour gastronomico a Medellín.\n• Lezione di salsa: +57 319 240 5403; costo indicativo 25.000 COP/pax + TLF.","20:00":"CENA\nLe zone consigliate sono Parque Lleras e Poblado. Alcune opzioni:\n• Bastardo Restaurant – +57 310 662 8843: spazio all’aperto, cucina e drink; in posizione comoda per proseguire la serata.\n• Carmen – cucina curata, prezzi di fascia europea.\n• La Matriarca – +57 320 565 2016: ristorante tipico e spazioso nel Poblado.\n• La Matriarca F. Laurel Rooftop.","22:30":"DOPOCENA\nPer bere, ballare e fare festa, scegli la Zona Rosa e Parque Lleras, ricchi di locali e rooftop, tra cui Envy Rooftop ed Ene Rooftop. La House Provenza è uno dei locali più frequentati e resta aperto fino a tardi, anche durante la settimana."},
+    scheduleDetails:{"04:30–05:00":"TRANSFER SALENTO – MEDELLÍN\nÈ il trasferimento più lungo: partenza indicativa tra le 4:30 e le 5:00 per arrivare a Medellín verso le 11:00, dopo circa 6 ore di viaggio.","12:00–13:00":"PRANZO\nMeglio un pranzo veloce al Mercado de la Playa, mercato gastronomico con hamburger, pizza, carne e insalate. In alternativa, se vicino all’hotel, Restaurante Hacienda La Strada.","14:00–17:00":"TOUR DELLA COMUNA 13\nMeeting point: stazione metro San Javier, uscita B.\nOrario: 13:30. Durata: 2 ore e 30 minuti.\nPrezzo: 41.000 COP a persona.\nInclude: tour guidato e trasporto in autobus.","20:00":"CENA\nLe zone consigliate sono Parque Lleras e Poblado. Alcune opzioni:\n• Bastardo Restaurant – +57 310 662 8843: spazio all’aperto, cucina e drink; in posizione comoda per proseguire la serata.\n• Carmen – cucina curata, prezzi di fascia europea.\n• La Matriarca – +57 320 565 2016: ristorante tipico e spazioso nel Poblado.\n• La Matriarca F. Laurel Rooftop.","22:30":"DOPOCENA\nPer bere, ballare e fare festa, scegli la Zona Rosa e Parque Lleras, ricchi di locali e rooftop, tra cui Envy Rooftop ed Ene Rooftop. La House Provenza è uno dei locali più frequentati e resta aperto fino a tardi, anche durante la settimana."},
+    sideCard:{title:"Altre attività possibili (da prenotare)",items:["Free tour del Poblado.","Free tour gastronomico a Medellín.","Lezione di salsa: +57 319 240 5403; costo indicativo 25.000 COP/pax + TLF."]},
     schedule:[
       ["04:00","Sveglia."],
       ["04:30–05:00","🚐 Partenza Salento → Medellín."],
@@ -1225,6 +1256,20 @@ function renderScheduleWithRoutes(d){
 }
 
 
+
+// ===== Convertitore COP ⇄ EUR =====
+(function(){
+  const eur=document.getElementById('fxEur'), cop=document.getElementById('fxCop'), rate=document.getElementById('fxRate'), tab=document.getElementById('fxTable');
+  if(!eur||!cop||!rate||!tab) return;
+  const fmt=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:0}).format(n);
+  const r=()=>Math.max(parseFloat(rate.value)||3600,1);
+  function table(){tab.innerHTML=[10,20,50,100].map(e=>`<div><b>${e} €</b>${fmt(e*r())} COP</div>`).join('');}
+  eur.addEventListener('input',()=>{cop.value=Math.round((parseFloat(eur.value)||0)*r());});
+  cop.addEventListener('input',()=>{eur.value=Math.round(((parseFloat(cop.value)||0)/r())*100)/100;});
+  rate.addEventListener('input',()=>{cop.value=Math.round((parseFloat(eur.value)||0)*r());table();});
+  cop.value=Math.round((parseFloat(eur.value)||0)*r()); table();
+})();
+
 // Route strip
 const routeStrip = document.getElementById('routeStrip');
 const uniqueStops = [];
@@ -1392,6 +1437,11 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
             <a class="map-btn" href="${googleSearch(d.map)}" target="_blank" rel="noopener">📍 Apri tappa</a>
           </div>
         </div>
+        ${d.sideCard ? `
+        <div class="side-card side-card-activities">
+          <h4>${d.sideCard.title}</h4>
+          <ul>${d.sideCard.items.map(t=>`<li>${t}</li>`).join('')}</ul>
+        </div>` : ``}
         ${d.todo && d.todo.length ? `
         <div class="side-card">
           <h4><span class="tag-todo">To do</span></h4>
