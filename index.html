@@ -363,17 +363,17 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (max-width:640px){.timeline .desc .step-maps a{display:flex;width:100%;justify-content:center;padding:10px 12px}}
 
 
-/* Box cambio COP/EUR (nell'hero) */
-.fx-hero{flex-basis:100%;max-width:430px;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 6px 22px rgba(0,0,0,.28);color:#1b2a3a}
-.fx-title{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--jade);margin-bottom:10px}
-.fx-row{display:flex;gap:10px;align-items:flex-end}
-.fx-row label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b6b7a}
-.fx-hero input{font:inherit;font-size:17px;font-weight:700;color:#1b2a3a;padding:9px 10px;border:1px solid #d6dde3;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
-.fx-eq{font-size:20px;font-weight:800;color:var(--jade);padding-bottom:8px}
-.fx-rate{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:#1b2a3a}
-.fx-rate input{width:86px;font-size:14px;padding:5px 8px}
-.fx-rate small{font-weight:400;color:#5b6b7a;font-size:11.5px}
-@media(max-width:520px){.fx-hero{max-width:none}.fx-eq{display:none}.fx-row{flex-direction:column;align-items:stretch}}
+/* Box cambio COP/EUR (nell'hero, sotto il testo) */
+.fx-hero{display:inline-block;max-width:300px;margin:4px 0 18px;padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.93);box-shadow:0 4px 14px rgba(0,0,0,.25);color:#1b2a3a}
+.fx-title{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--jade);margin-bottom:6px}
+.fx-row{display:flex;gap:6px;align-items:flex-end}
+.fx-row label{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b6b7a}
+.fx-hero input{font:inherit;font-size:14px;font-weight:700;color:#1b2a3a;padding:5px 8px;border:1px solid #d6dde3;border-radius:8px;background:#fff;width:100%;box-sizing:border-box}
+.fx-eq{font-size:15px;font-weight:800;color:var(--jade);padding-bottom:5px}
+.fx-rate{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:11.5px;font-weight:600;color:#1b2a3a}
+.fx-rate input{width:62px;font-size:12px;padding:3px 6px}
+.fx-rate small{font-weight:400;color:#5b6b7a;font-size:10.5px}
+@media(max-width:520px){.fx-hero{display:block;max-width:none}}
 
 /* Pulsante lingua IT / ES (Google Translate) */
 .lang-btn{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#1b2a3a!important;font-size:13px;font-weight:700;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
@@ -577,8 +577,12 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="doctype">Travel Diary Operativo</div>
     <a id="langBtn" class="lang-btn" href="#" rel="noopener">🌐 Español</a></div>
-    <div class="fx-hero" id="fxBox">
-      <div class="fx-title">💱 Cambio peso ⇄ euro</div>
+  </div>
+  <div class="hero-body">
+    <h1>Colombia Expedition</h1>
+    <p class="sub">13 giorni tra Bogotá, l'Amazzonia, l'asse del caffè, Medellín, Guatapé, Cartagena e i Caraibi di San Andrés · 27 dicembre – 8 gennaio. Programma operativo con orari, contatti e note per il coordinatore.</p>
+        <div class="fx-hero" id="fxBox">
+      <div class="fx-title">💱 Cambio</div>
       <div class="fx-row">
         <label>Euro<input id="fxEur" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
         <span class="fx-eq">=</span>
@@ -586,10 +590,6 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
       </div>
       <label class="fx-rate">1 € = <input id="fxRate" type="number" inputmode="decimal" min="1" step="any" value="3600"> COP <small>tasso indicativo, modificabile</small></label>
     </div>
-  </div>
-  <div class="hero-body">
-    <h1>Colombia Expedition</h1>
-    <p class="sub">13 giorni tra Bogotá, l'Amazzonia, l'asse del caffè, Medellín, Guatapé, Cartagena e i Caraibi di San Andrés · 27 dicembre – 8 gennaio. Programma operativo con orari, contatti e note per il coordinatore.</p>
     <div class="route-strip" id="routeStrip"></div>
   </div>
 </div>
