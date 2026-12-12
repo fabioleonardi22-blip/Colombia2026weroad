@@ -381,7 +381,19 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:600px){.lang-btn{font-size:12px;padding:6px 11px}}
 .brandbar{flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:14px!important}
 .hero .brandbar{align-items:flex-start!important}
-@media(min-width:900px){.hero-body{margin-top:12px}}
+@media(min-width:900px){
+  .hero{display:flex;justify-content:center;align-items:flex-start;gap:36px}
+  .hero .brandbar{flex:0 0 266px;width:266px;max-width:266px;margin:0!important}
+  .hero-body{flex:0 1 700px;margin:12px 0 0!important}
+}
+/* Mobile: niente zoom automatico di iOS sui campi (>=16px) e niente scorrimento laterale */
+@media(max-width:899px){
+  .fx-hero input,.fx-rate input{font-size:16px!important}
+  .fx-hero{max-width:100%;box-sizing:border-box}
+  .fx-hero input{min-width:0}
+}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+.fx-hero input{touch-action:manipulation}
 .goog-te-banner-frame,#goog-gt-tt,.goog-tooltip{display:none!important}body{top:0!important}
 
 /* Route legs inside Day-by-Day timeline */
