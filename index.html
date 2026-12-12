@@ -396,6 +396,19 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .fx-hero input{touch-action:manipulation}
 .goog-te-banner-frame,#goog-gt-tt,.goog-tooltip{display:none!important}body{top:0!important}
 
+/* Box contatti assicurazione */
+.axa-box{margin:18px 0 8px;padding:16px 18px;border-radius:14px;border:1px solid rgba(190,35,45,.55);background:rgba(190,35,45,.09);color:#1b2a3a;line-height:1.55}
+.axa-title{font-size:16px;font-weight:800;color:#b4232f;margin-bottom:8px}
+.axa-box p{margin:4px 0;font-size:15px}
+.axa-phone a{font-weight:800;font-size:17px;color:#b4232f;text-decoration:none}
+.axa-phone a:hover{text-decoration:underline}
+.axa-link{display:inline-block;margin-top:2px;padding:9px 14px;border-radius:9px;background:#b4232f;color:#fff!important;font-weight:700;font-size:14px;text-decoration:none}
+.axa-link:hover{filter:brightness(.92)}
+.emb-box{margin:12px 0 8px;padding:16px 18px;border-radius:14px;border:1px solid rgba(30,90,170,.5);background:rgba(30,90,170,.09);color:#1b2a3a;line-height:1.55}
+.emb-title{font-size:16px;font-weight:800;color:#1c4f9c;margin-bottom:8px}
+.emb-box p{margin:4px 0;font-size:15px}
+.emb-inline{color:#1c4f9c;font-weight:700;text-decoration:underline}
+
 /* Route legs inside Day-by-Day timeline */
 .route-leg{margin:12px 0 16px 0;position:relative}
 .route-leg-line{height:12px;border-left:2px dashed rgba(47,143,107,.45);margin-left:13px}
@@ -580,6 +593,8 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><clipPath id='c'><rect width='64' height='64' rx='12'/></clipPath><g clip-path='url(#c)'><rect width='64' height='32' fill='%23FCD116'/><rect y='32' width='64' height='16' fill='%23003893'/><rect y='48' width='64' height='16' fill='%23CE1126'/></g></svg>">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADMElEQVR4Xu3dwW0TUQBF0RjRABtKYIvEij7pC4ktJbChAaQgR0rkOI494xmPPdfnFPC/Ld08/U3kzcMV/Pv1+fEK17Kwj1//bBa+8mGRCwXM1hKBXyxoEXPMpeKeNWgRc4454/5wzgc4RMyca852Ji/0nB8Gpq71pIUWM3Ob2tRZCz31UhjinLUevdBiZinntDYq6HMugCnGNjc46LEHw1zGtDco6DEHwiUMbfBk0EMPgksb0uLRoIccAEs61eTJhYY1eTfoU38JcC3H2jwYtJi5de816slBypugrTNrcajVV0GLmbXZb9aTgxRBk/IStOcGa7XbroUmRdCkPAXtucHaPTdsoUkRNCmCJmXj/UyJhSZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBk7J5+P7jMfWNuGsWmhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNiqBJETQpgiZF0KQImhRBkyJoUgRNyubnpy9+vJ4MC02KoEkRNCmCJkXQpAiaFEGTImhSBE2KoEkRNCmCJkXQpAiaFEGT8uHb39+b1Dfibm1bttCkCJoUQZPyFLR3NGv33LCFJkXQpLwE7dnBWu22a6FJETQpr4L27GBt9pt9s9CiZi0OterJQcrBoK00t+69Rt9daFFzq4616clBytGgrTS35lSTJxf61AGwlCEtngx6a8hBcElDGxwUtKi5pqExbw0OWtRcw5iYRwctapY0NuatSf/x7Re0uIRzQn426smxb8rFcMjUpiYt9C5rzRRTQ55loXfN9YG4P3O2M9tC77PYHDNnxLsuFrTnCPsuFfHiQVvv+7REwPv+A96dwEvRFPIoAAAAAElFTkSuQmCC">
 </head>
 <body>
 
@@ -698,6 +713,20 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
       <div class="money-grid"><div class="money-card"><b>50.000 COP / pax</b><span>Tassa di soggiorno a Leticia</span></div><div class="money-card"><b>≈ 153.000 COP / pax</b><span>Tarjeta de Turismo · San Andrés (tariffa 2026, da riconfermare a gennaio)</span></div></div>
     </section>
     <div class="note-box">🧭 Gli orari di voli e transfer vanno sempre riconfermati con la DMC prima della partenza. Il programma può subire variazioni per voli, meteo, condizioni della strada e disponibilità delle attività.</div>
+
+    <div class="axa-box">
+      <div class="axa-title">🆘 Contatti Assicurazione AXA</div>
+      <p class="axa-phone">📲 <a href="tel:+390642115309">+39 06.42115309</a></p>
+      <p class="axa-note">⬇️ Tramite chiamata dati, collegandosi dal dispositivo mobile al seguente link:</p>
+      <p><a class="axa-link" href="https://tripy.net/weroadassistance" target="_blank" rel="noopener">weroadassistance ↗</a></p>
+    </div>
+
+    <div class="emb-box">
+      <div class="emb-title">🇮🇹 Ambasciata d'Italia a Bogotà</div>
+      <p>📍 Calle 93 B n. 9-92, Bogotà, Colombia · <a class="emb-inline" href="https://www.google.com/maps/search/?api=1&query=Calle+93+B+9-92+Bogot%C3%A1+Colombia" target="_blank" rel="noopener">Apri su Maps ↗</a></p>
+      <p>📞 Tel: <a class="emb-inline" href="tel:+5712187206">(0057-1) 2187206</a> – <a class="emb-inline" href="tel:+5712180865">2180865</a></p>
+      <p>✉️ <a class="emb-inline" href="mailto:ambbogo.mail@esteri.it">ambbogo.mail@esteri.it</a></p>
+    </div>
   </div>
 
   <div class="panel" id="panel-prep">
