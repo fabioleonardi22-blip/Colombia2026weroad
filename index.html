@@ -363,26 +363,23 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (max-width:640px){.timeline .desc .step-maps a{display:flex;width:100%;justify-content:center;padding:10px 12px}}
 
 
-/* Box cambio COP/EUR */
-.fx-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.fx-row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
-.fx-row label,.fx-rate{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--text-soft)}
-.fx-row label{flex:1;min-width:130px}
-.fx-card input{font:inherit;font-size:18px;font-weight:700;color:var(--navy);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
-.fx-eq{font-size:22px;font-weight:800;color:var(--jade);padding-bottom:9px}
-.fx-rate{flex-direction:row;align-items:center;flex-wrap:wrap;margin-top:14px;text-transform:none;letter-spacing:0;font-size:14px}
-.fx-rate input{width:110px;font-size:15px;padding:7px 10px}
-.fx-rate small{flex-basis:100%;font-weight:400;color:var(--text-soft);font-size:12px}
-.fx-table{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.fx-table div{background:rgba(217,164,65,.10);border:1px solid rgba(217,164,65,.3);border-radius:10px;padding:9px 10px;font-size:13px;text-align:center}
-.fx-table b{display:block;color:#6b4d10}
-@media(max-width:520px){.fx-table{grid-template-columns:repeat(2,1fr)}.fx-eq{display:none}}
-
+/* Box cambio COP/EUR (nell'hero) */
+.fx-hero{flex-basis:100%;max-width:430px;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 6px 22px rgba(0,0,0,.28);color:#1b2a3a}
+.fx-title{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--jade);margin-bottom:10px}
+.fx-row{display:flex;gap:10px;align-items:flex-end}
+.fx-row label{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5b6b7a}
+.fx-hero input{font:inherit;font-size:17px;font-weight:700;color:#1b2a3a;padding:9px 10px;border:1px solid #d6dde3;border-radius:10px;background:#fff;width:100%;box-sizing:border-box}
+.fx-eq{font-size:20px;font-weight:800;color:var(--jade);padding-bottom:8px}
+.fx-rate{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:13px;font-weight:600;color:#1b2a3a}
+.fx-rate input{width:86px;font-size:14px;padding:5px 8px}
+.fx-rate small{font-weight:400;color:#5b6b7a;font-size:11.5px}
+@media(max-width:520px){.fx-hero{max-width:none}.fx-eq{display:none}.fx-row{flex-direction:column;align-items:stretch}}
 
 /* Pulsante lingua IT / ES (Google Translate) */
-.lang-btn{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#1b2a3a!important;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
+.lang-btn{display:inline-flex;align-items:center;gap:6px;margin:0;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.95);color:#1b2a3a!important;font-size:13px;font-weight:700;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
 .lang-btn:hover{filter:brightness(.94)}
 @media(max-width:600px){.lang-btn{font-size:12px;padding:6px 11px}}
+.brandbar{justify-content:flex-start!important;gap:12px 14px!important}
 .goog-te-banner-frame,#goog-gt-tt,.goog-tooltip{display:none!important}body{top:0!important}
 
 /* Route legs inside Day-by-Day timeline */
@@ -580,6 +577,15 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="doctype">Travel Diary Operativo</div>
     <a id="langBtn" class="lang-btn" href="#" rel="noopener">🌐 Español</a></div>
+    <div class="fx-hero" id="fxBox">
+      <div class="fx-title">💱 Cambio peso ⇄ euro</div>
+      <div class="fx-row">
+        <label>Euro<input id="fxEur" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
+        <span class="fx-eq">=</span>
+        <label>Pesos (COP)<input id="fxCop" type="number" inputmode="decimal" min="0" step="any" value="360000"></label>
+      </div>
+      <label class="fx-rate">1 € = <input id="fxRate" type="number" inputmode="decimal" min="1" step="any" value="3600"> COP <small>tasso indicativo, modificabile</small></label>
+    </div>
   </div>
   <div class="hero-body">
     <h1>Colombia Expedition</h1>
@@ -677,21 +683,6 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
       <div class="home-section-head"><div><h3>Contanti & extra</h3><p class="section-sub">Due costi locali già indicati nel documento da tenere presenti.</p></div></div>
       <div class="money-grid"><div class="money-card"><b>50.000 COP / pax</b><span>Tassa di soggiorno a Leticia</span></div><div class="money-card"><b>≈ 153.000 COP / pax</b><span>Tarjeta de Turismo · San Andrés (tariffa 2026, da riconfermare a gennaio)</span></div></div>
     </section>
-
-
-    <section class="home-section" id="fxSection">
-      <div class="home-section-head"><div><h3>Cambio peso colombiano ⇄ euro</h3><p class="section-sub">Valore indicativo: il tasso cambia ogni giorno. Aggiornalo con quello che vedi su Wise, Revolut o all'ATM.</p></div></div>
-      <div class="fx-card">
-        <div class="fx-row">
-          <label>Euro<input id="fxEur" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
-          <span class="fx-eq">=</span>
-          <label>Pesos (COP)<input id="fxCop" type="number" inputmode="decimal" min="0" step="any" value="360000"></label>
-        </div>
-        <label class="fx-rate">1 € =<input id="fxRate" type="number" inputmode="decimal" min="1" step="any" value="3600"> COP <small>(tasso indicativo di dicembre 2026, da verificare prima di partire)</small></label>
-        <div class="fx-table" id="fxTable"></div>
-      </div>
-    </section>
-
     <div class="note-box">🧭 Gli orari di voli e transfer vanno sempre riconfermati con la DMC prima della partenza. Il programma può subire variazioni per voli, meteo, condizioni della strada e disponibilità delle attività.</div>
   </div>
 
@@ -1267,11 +1258,11 @@ function renderScheduleWithRoutes(d){
 
 // ===== Convertitore COP ⇄ EUR =====
 (function(){
-  const eur=document.getElementById('fxEur'), cop=document.getElementById('fxCop'), rate=document.getElementById('fxRate'), tab=document.getElementById('fxTable');
-  if(!eur||!cop||!rate||!tab) return;
+  const eur=document.getElementById('fxEur'), cop=document.getElementById('fxCop'), rate=document.getElementById('fxRate');
+  if(!eur||!cop||!rate) return;
   const fmt=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:0}).format(n);
   const r=()=>Math.max(parseFloat(rate.value)||3600,1);
-  function table(){tab.innerHTML=[10,20,50,100].map(e=>`<div><b>${e} €</b>${fmt(e*r())} COP</div>`).join('');}
+  function table(){}
   eur.addEventListener('input',()=>{cop.value=Math.round((parseFloat(eur.value)||0)*r());});
   cop.addEventListener('input',()=>{eur.value=Math.round(((parseFloat(cop.value)||0)/r())*100)/100;});
   rate.addEventListener('input',()=>{cop.value=Math.round((parseFloat(eur.value)||0)*r());table();});
