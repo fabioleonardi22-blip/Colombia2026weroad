@@ -348,6 +348,20 @@ html,body{max-width:100%;overflow-x:hidden}
 @media(max-width:600px){.route-map{height:280px!important}}
 
 
+
+/* GOOGLE MAPS STEP BUTTONS — Day by Day (percorsi per ogni tappa) */
+.timeline .desc .step-maps{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.timeline .desc .step-maps a{
+  display:inline-flex;align-items:center;gap:6px;margin:0;padding:8px 12px;
+  border-radius:9px;background:var(--jade);color:#fff!important;text-decoration:none;
+  font-size:12.5px!important;font-weight:700!important;line-height:1.15!important;
+  box-shadow:0 2px 7px rgba(47,143,107,.18);transition:transform .15s ease,filter .15s ease,box-shadow .15s ease;
+}
+.timeline .desc .step-maps a:hover{filter:brightness(.92);transform:translateY(-1px);box-shadow:0 4px 10px rgba(47,143,107,.24)}
+.timeline .desc .step-maps a::after{content:" ↗";font-weight:800}
+.timeline .desc .step-maps a.alt{background:#fff;color:var(--jade)!important;border:1px solid rgba(47,143,107,.45);box-shadow:none}
+@media (max-width:640px){.timeline .desc .step-maps a{display:flex;width:100%;justify-content:center;padding:10px 12px}}
+
 /* Route legs inside Day-by-Day timeline */
 .route-leg{margin:12px 0 16px 0;position:relative}
 .route-leg-line{height:12px;border-left:2px dashed rgba(47,143,107,.45);margin-left:13px}
@@ -1099,9 +1113,95 @@ function dayRouteLegs(d){
   const pts=[r[0],...(r[2]||[]),r[1]];
   return pts.slice(0,-1).map((p,i)=>{const mode=legMode(p,pts[i+1],d);return {from:p,to:pts[i+1],mode,url:legLink(p,pts[i+1],mode)};});
 }
+
+// ===== Percorsi Google Maps per ogni tappa del Day by Day =====
+// Voce: ["dir", etichetta, partenza, arrivo, modalità(walking|driving|transit), [waypoint]] oppure ["q", etichetta, ricerca]
+const BOG="La Candelaria, Bogotá, Colombia", SAL="Plaza Principal, Salento, Quindío, Colombia", MED="Provenza, El Poblado, Medellín, Colombia", CTG="Torre del Reloj, Cartagena, Colombia", SAN="Spratt Bight, San Andrés, Colombia";
+const STEP_ROUTES={
+1:{0:[["dir","Aeroporto → hotel (Candelaria)","El Dorado International Airport, Bogotá, Colombia",BOG,"driving"]],
+   2:[["dir","Plaza Bolívar → Origen Bistró","Plaza de Bolívar, Bogotá, Colombia","Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia","walking"]],
+   3:[["q","Gaira Café Cumbia House","Gaira Café Cumbia House Bogotá"],["q","THEATRON","THEATRON Bogotá"]]},
+2:{0:[["q","Chorro de Quevedo","Chorro de Quevedo, Bogotá, Colombia"]],
+   1:[["dir","Chorro → Calle del Embudo","Chorro de Quevedo, Bogotá, Colombia","Calle del Embudo, La Candelaria, Bogotá, Colombia","walking"]],
+   2:[["dir","Verso Plaza Bolívar","Calle del Embudo, La Candelaria, Bogotá, Colombia","Plaza de Bolívar, Bogotá, Colombia","walking"]],
+   3:[["dir","Verso Pasaje Rivas","Plaza de Bolívar, Bogotá, Colombia","Pasaje Rivas, Bogotá, Colombia","walking"]],
+   4:[["dir","Verso Museo Botero","Pasaje Rivas, Bogotá, Colombia","Museo Botero, Bogotá, Colombia","walking"]],
+   5:[["q","Ristoranti in Candelaria","restaurantes La Candelaria Bogotá"]],
+   6:[["dir","Museo Botero → Monserrate","Museo Botero, Bogotá, Colombia","Estación Teleférico Monserrate, Bogotá, Colombia","driving"]],
+   8:[["q","Cerro de Monserrate","Cerro de Monserrate, Bogotá, Colombia"]],
+   11:[["dir","Monserrate → Andrés D.C.","Estación Teleférico Monserrate, Bogotá, Colombia","4.6664071,-74.0544076","driving"]],
+   12:[["q","Andrés D.C.","4.6664071,-74.0544076"]]},
+3:{1:[["dir","Hotel → aeroporto El Dorado",BOG,"El Dorado International Airport, Bogotá, Colombia","driving"]],
+   2:[["q","Aeroporto di Leticia","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
+   4:[["dir","Aeroporto → glamping","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia","Finca Mambea, Leticia, Amazonas, Colombia","driving"]],
+   5:[["q","Casa del Conocimiento Wibuku","Casa del Conocimiento Wibuku El Ojo del Jaguar Leticia Amazonas"]]},
+4:{1:[["dir","Leticia → Riserva Marasha","Leticia, Amazonas, Colombia","Reserva Natural Marasha, Amazonas, Colombia","driving"]],
+   3:[["q","Riserva Marasha","Reserva Natural Marasha, Amazonas, Colombia"]]},
+5:{1:[["q","Aeroporto di Leticia","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
+   2:[["q","Aeroporto di Pereira","Aeropuerto Internacional Matecaña, Pereira, Colombia"]],
+   4:[["dir","Pereira → Salento","Aeropuerto Internacional Matecaña, Pereira, Colombia","Salento, Quindío, Colombia","driving"]],
+   6:[["dir","Plaza → Mirador di Salento",SAL,"Mirador de Salento, Quindío, Colombia","walking"]],
+   7:[["q","Café Bernabé","Café Bernabé Salento Quindío"],["q","La Casona","La Casona Salento Quindío Carrera 6 5-42"],["q","Camino Real","Camino Real Salento Quindío"],["q","Etnia Arte y Sabor","Etnia Arte y Sabor Salento Quindío"]],
+   8:[["q","Viajero","Viajero Salento Quindío"],["q","Kafé de Alma","Kafé de Alma Salento Quindío"],["q","Mojiteria Havana Club","Mojiteria Havana Club Salento Quindío"]]},
+6:{1:[["q","Piazza di Salento",SAL]],
+   2:[["dir","Salento → Valle del Cocora (Jeep)",SAL,"Valle del Cocora, Salento, Quindío, Colombia","driving"]],
+   3:[["q","Valle del Cocora","Valle del Cocora, Salento, Quindío, Colombia"]],
+   5:[["dir","Cocora → Finca El Ocaso","Valle del Cocora, Salento, Quindío, Colombia","Finca El Ocaso, Salento, Quindío, Colombia","driving"]],
+   7:[["dir","Finca → Salento","Finca El Ocaso, Salento, Quindío, Colombia",SAL,"driving"]],
+   8:[["q","La Casona","La Casona, Carrera 6 No 5-42, Salento, Quindío, Colombia"]]},
+7:{1:[["dir","Salento → Medellín","Salento, Quindío, Colombia","Medellín, Colombia","driving"]],
+   3:[["q","Mercado de la Playa","Mercado de la Playa Medellín"]],
+   4:[["dir","Verso Comuna 13",MED,"Comuna 13, Medellín, Colombia","driving"]],
+   5:[["dir","Passeggiata Provenza → Parque Lleras","Provenza, El Poblado, Medellín, Colombia","Parque Lleras, Medellín, Colombia","walking"]],
+   6:[["q","La Matriarca","La Matriarca Calle 8 43b-62 Astorga El Poblado Medellin Colombia"]],
+   7:[["q","Parque Lleras","Parque Lleras, Medellín, Colombia"]]},
+8:{2:[["dir","Medellín → Piedra del Peñol","Medellín, Colombia","Piedra del Peñol, Guatapé, Colombia","driving"]],
+   3:[["dir","Peñol → Guatapé","Piedra del Peñol, Guatapé, Colombia","Guatapé, Antioquia, Colombia","driving"]],
+   4:[["q","Pranzo a Guatapé","restaurantes Guatapé Antioquia"]],
+   5:[["q","Centro di Guatapé","Calle de los Zócalos, Guatapé, Colombia"]],
+   6:[["q","Giro in barca – diga","paseo en barco embalse Guatapé"]],
+   7:[["dir","Guatapé → Medellín","Guatapé, Antioquia, Colombia","Medellín, Colombia","driving"]],
+   8:[["q","Bastardo Provenza","Bastardo Provenza Medellín"]]},
+9:{0:[["q","Aeroporto di Cartagena","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
+   1:[["dir","Aeroporto → Centro storico","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia",CTG,"driving"]],
+   3:[["dir","Giro Ciudad Amurallada",CTG,"Getsemaní, Cartagena, Colombia","walking",["Plaza de San Pedro Claver, Cartagena, Colombia","Plaza de Bolívar, Cartagena, Colombia","Plaza de la Trinidad, Getsemaní, Cartagena, Colombia"]]],
+   5:[["q","Tramonto da terra – Café del Mar","Café del Mar Cartagena"]],
+   6:[["q","Restaurante San Valentín","Restaurante San Valentin Cartagena Calle 37 2-886"]],
+   7:[["q","Alquímico","Alquímico Cartagena"],["q","Café Havana","Café Havana Getsemaní Cartagena"],["q","Getsemaní","Getsemaní, Cartagena, Colombia"]]},
+10:{1:[["q","Aeroporto di Cartagena","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
+   3:[["q","Aeroporto di San Andrés","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]],
+   5:[["dir","Aeroporto → Spratt Bight","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia",SAN,"driving"]],
+   7:[["q","Spratt Bay","Spratt Bay, San Andrés, Colombia"]],
+   9:[["q","Bocca de Oro","Bocca de Oro San Andrés"]],
+   10:[["q","Coco Loco","Coco Loco San Andrés"],["q","Neptuno","Neptuno Club San Andrés"],["q","Island Dream","Island Dream San Andrés"]]},
+11:{1:[["q","Punto di imbarco – Spratt Bight","Spratt Bight, San Andrés, Colombia"]],
+   3:[["q","Cayo Acuario","Cayo Acuario, San Andrés, Colombia"]],
+   5:[["q","Haynes Cay","Haynes Cay, San Andrés, Colombia"]],
+   8:[["q","Freedom Bar","Freedom Bar San Andrés"]]},
+12:{2:[["q","Spratt Bight","Spratt Bight, San Andrés, Colombia"]],
+   3:[["q","Johnny Cay","Johnny Cay, San Andrés, Colombia"]],
+   6:[["q","Spratt Bight","Spratt Bight, San Andrés, Colombia"],["q","Rocky Cay","Rocky Cay, San Andrés, Colombia"]],
+   7:[["q","Massaly Ocean Lounge","Massaly Ocean Lounge San Andrés"],["q","Booby Rock","Booby Rock San Andrés"]]},
+13:{2:[["dir","Hotel → aeroporto",SAN,"Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia","driving"]],
+   3:[["q","Aeroporto di San Andrés","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]]}
+};
+function stepMapsHtml(d,i){
+  const st=(STEP_ROUTES[d.id]||{})[i];
+  if(!st||!st.length) return "";
+  const links=st.map(([kind,label,a,b,mode,wp])=>{
+    if(kind==="dir"){
+      let u="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a)+"&destination="+encodeURIComponent(b)+"&travelmode="+(mode||"driving");
+      if(wp&&wp.length) u+="&waypoints="+encodeURIComponent(wp.join("|"));
+      return `<a href="${u}" target="_blank" rel="noopener">🧭 ${label}</a>`;
+    }
+    return `<a class="alt" href="${googleSearch(a)}" target="_blank" rel="noopener">📍 ${label}</a>`;
+  }).join("");
+  return `<div class="step-maps">${links}</div>`;
+}
+
 function renderScheduleWithRoutes(d){
-  const legs=dayRouteLegs(d);
-  const items=d.schedule.map(([t,desc],i)=>{const extra=d.scheduleDetails?.[t];const pre=d.id===1&&i===0?`<div class="note-box pre-meeting-box"><strong>🕒 DALLE 13:00 AL MEETING POINT</strong><div>${d.preMeetingNote}</div></div>`:"";const meeting=d.id===1&&t==="18:00–18:30";return `<li class="${meeting?"meeting-highlight":""}"><div class="time">${t}</div><div class="desc">${desc}</div>${pre}${extra?`<div class="note-box schedule-detail-box" style="margin:10px 0 8px; padding:14px 16px; border:1px solid ${d.id===6&&t==="19:30"?"rgba(245,145,45,.65)":"rgba(47,143,107,.35)"}; background:${d.id===6&&t==="19:30"?"rgba(245,145,45,.13)":"rgba(47,143,107,.07)"}; border-radius:14px; line-height:1.6; white-space:pre-line;"><strong class="schedule-detail-title">${extra.split("\n")[0]}</strong><div class="schedule-detail-body">${extra.slice(extra.indexOf("\n")+1)}</div></div>`:""}</li>`;});
+  const legs=[]; // sostituiti dai pulsanti Maps per ogni tappa (STEP_ROUTES)
+  const items=d.schedule.map(([t,desc],i)=>{const extra=d.scheduleDetails?.[t];const pre=d.id===1&&i===0?`<div class="note-box pre-meeting-box"><strong>🕒 DALLE 13:00 AL MEETING POINT</strong><div>${d.preMeetingNote}</div></div>`:"";const meeting=d.id===1&&t==="18:00–18:30";return `<li class="${meeting?"meeting-highlight":""}"><div class="time">${t}</div><div class="desc">${desc}${stepMapsHtml(d,i)}</div>${pre}${extra?`<div class="note-box schedule-detail-box" style="margin:10px 0 8px; padding:14px 16px; border:1px solid ${d.id===6&&t==="19:30"?"rgba(245,145,45,.65)":"rgba(47,143,107,.35)"}; background:${d.id===6&&t==="19:30"?"rgba(245,145,45,.13)":"rgba(47,143,107,.07)"}; border-radius:14px; line-height:1.6; white-space:pre-line;"><strong class="schedule-detail-title">${extra.split("\n")[0]}</strong><div class="schedule-detail-body">${extra.slice(extra.indexOf("\n")+1)}</div></div>`:""}</li>`;});
   if(d.cashFee || d.fincaExcursion){
     const feeIndex=d.schedule.findIndex(([t])=>t==="13:00–19:00");
     if(feeIndex>=0){
