@@ -1048,21 +1048,20 @@ const DAYS = [
     contacts:[]
   },
   {
-    id:9, date:"4 gen", dest:"Cartagena", focus:"Ciudad Amurallada + sunset boat + serata", map:"Ciudad Amurallada, Cartagena, Colombia",
+    id:9, date:"4 gen", dest:"Cartagena", focus:"Visita guidata con Ester + tramonto dalle mura + serata", map:"Ciudad Amurallada, Cartagena, Colombia",
     schedule:[
       ["Mattina","✈️ Volo Medellín → Cartagena. Arrivare in aeroporto circa 2 h prima."],
       ["12:00–13:00","Arrivo, transfer DMC in hotel e deposito bagagli prima della visita."],
       ["13:00–14:00","🍽️ Pranzo."],
-      ["14:00–16:30","🏰 Ciudad Amurallada: visita di El Centro, San Diego, piazze, Getsemaní e murales."],
-      ["16:30–17:00","Preparazione per il tramonto e scelta dell'opzione."],
-      ["17:00–18:30","⛵ OPZIONE 1 – Escursione in barca al tramonto con open bar e musica. Rientro indicativo 18:30–19:00. In alternativa, tramonto da terra."],
+      ["14:15–17:45","🧭 Visita guidata con Ester (circa 3 ore e mezza, partenza dall'hotel): quartiere di Getsemaní, centro storico, piazze, viuzze e monumenti. Costo: 500.000 COP per tutto il gruppo."],
+      ["17:45","🌅 La visita termina sulle mura: attesa e tramonto sul mare (intorno alle 17:45)."],
+      ["18:15–19:15","Rientro in hotel e tempo per prepararsi alla cena."],
       ["19:30","🍽️ Cena al Restaurante San Valentin, Centro. Prenotazione confermata per 15 persone, intestata a Fabio Leonardi (riferimento SV07212). Indirizzo: via Vicente García, Cl. 37 #2886 6-33, Cartagena."],
       ["22:30","🌙 Dopocena: Alquímico / Getsemaní / Mirador / Café Havana."]
     ],
     scheduleDetails:{
       "12:00–13:00":"ARRIVO E DEPOSITO BAGAGLI\nLa DMC vi accompagnerà in hotel per lasciare i bagagli e sistemarvi prima di iniziare la visita della città.",
-      "14:00–16:30":"ALLA SCOPERTA DELLA CITTÀ VECCHIA\nEl Centro era storicamente il quartiere delle famiglie più agiate; San Diego era abitato soprattutto da commercianti e borghesia. Il tempo a disposizione a Cartagena è limitato: se l'hotel dispone di piscina, valutate di trascorrere lì le ore più calde e visitare la città nelle ore più piacevoli.",
-      "17:00–18:30":"OPZIONE 1 – ESCURSIONE IN BARCA AL TRAMONTO\nContatto: Ester · +57 315 667 7611. Costo: 165.000 COP a persona (circa 45 €), pagabili direttamente a bordo anche con carta. È prevista inoltre una tassa di ingresso al porto di 16.000 COP (circa 4,30 €), da pagare in contanti.\n\nL'escursione è condivisa, non privata, e comprende open bar con un drink tipico a base di rum, birre e alcuni cocktail. Non sono disponibili gin tonic o richieste particolari. Si naviga con musica e vista sul tramonto; non è possibile fare il bagno. Rientro indicativo tra le 18:30 e le 19:00.\n\nOPZIONE 2 – TRAMONTO DA TERRA\nIn alternativa si può scegliere il Castillo de San Felipe de Barajas o il Café del Mar: è consigliabile prenotare con largo anticipo oppure arrivare entro le 16:30. Un'altra possibilità è passeggiare sulle mura della Ciudad Amurallada e ammirare il tramonto sul mare."
+      "14:15–17:45":"VISITA GUIDATA CON ESTER\nContatto: Ester · +57 315 667 7611. Partenza dall'hotel dove alloggerete a Cartagena, per circa 3 ore e mezza. Si visitano il quartiere di Getsemaní e il centro storico, con piazze, viuzze e monumenti, e si finisce sulle mura per aspettare il tramonto, intorno alle 17:45. Costo: 500.000 COP per tutto il gruppo (circa 140 €).\n\nEl Centro era storicamente il quartiere delle famiglie più agiate; San Diego era abitato soprattutto da commercianti e borghesia."
     },
     restaurantName:"Restaurante San Valentin", restaurantMenuUrl:"https://www.sanvalentincocinaytragos.com/es/menu", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=Restaurante+San+Valentin+via+Vicente+Garcia+Cl.+37+%232886+6-33+Cartagena+Colombia",
     reservation:{
@@ -1075,12 +1074,13 @@ const DAYS = [
     },
     todo:[],
     notes:[
+      "Visita guidata con Ester: 500.000 COP per tutto il gruppo, partenza dall'hotel verso le 14:15 e arrivo sulle mura per il tramonto (circa 17:45).",
       "Cena delle 19:30 da Venite a trovarci, Centro. Indirizzo: via Vicente García, Cl. 37 #2886 6-33, Cartagena.",
       "Sambal: suggerito per il pesce — WhatsApp +57 318 090 3325.",
       "Casual Bistro Local: alternativa più economica — Instagram casual_bistro_local, WhatsApp +57 317 332 0733."
     ],
     contacts:[["Menù – Venite a trovarci","https://www.sanvalentincocinaytragos.com/es/menu"],
-      ["Ester – escursione boat sunset","+57 315 667 7611"],
+      ["Ester – visita guidata Cartagena","+57 315 667 7611"],
       ["Sambal","+57 318 090 3325"],
       ["Casual Bistro Local","+57 317 332 0733"]
     ]
@@ -1281,7 +1281,7 @@ const STEP_ROUTES={
 9:{0:[["q","Aeroporto di Cartagena","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
    1:[["dir","Aeroporto → Centro storico","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia",CTG,"driving"]],
    3:[["dir","Giro Ciudad Amurallada",CTG,"Getsemaní, Cartagena, Colombia","walking",["Plaza de San Pedro Claver, Cartagena, Colombia","Plaza de Bolívar, Cartagena, Colombia","Plaza de la Trinidad, Getsemaní, Cartagena, Colombia"]]],
-   5:[["q","Tramonto da terra – Café del Mar","Café del Mar Cartagena"]],
+   4:[["q","Mura di Cartagena (tramonto)","Murallas de Cartagena, Cartagena, Colombia"]],
    6:[["q","Restaurante San Valentín","Restaurante San Valentin Cartagena Calle 37 2-886"]],
    7:[["q","Alquímico","Alquímico Cartagena"],["q","Café Havana","Café Havana Getsemaní Cartagena"],["q","Getsemaní","Getsemaní, Cartagena, Colombia"]]},
 10:{1:[["q","Aeroporto di Cartagena","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
