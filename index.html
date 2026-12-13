@@ -857,6 +857,7 @@ const DAYS = [
       ["09:00–09:30","☕ Chorro de Quevedo: punto di partenza della passeggiata nella Candelaria."],
       ["09:30–10:15","🎨 Calle del Embudo e vicoli della Candelaria: murales, café e botteghe."],
       ["10:15–11:00","🏛️ Plaza Bolívar e dintorni."],
+      ["10:30","🚲 Bogotá Highlights Bike Tour (prepagato): partenza da Cra. 3 #12-42, La Candelaria. Prenotazione ID PEBOG1238489."],
       ["11:00–11:30","🧵 Pasaje Rivas: artigianato e mercato tradizionale."],
       ["11:30–12:30","🖼️ Museo Botero: visita (ingresso gratuito; il lunedì aperto 9:00–19:00, ultimo ingresso 18:00)."],
       ["12:30–13:30","🍽️ Pranzo nella zona della Candelaria."],
@@ -868,6 +869,7 @@ const DAYS = [
       ["18:10–19:15","🚕 Trasferimento verso Andrés D.C. in Zona T. Obiettivo: arrivare con circa 30 minuti di anticipo; il traffico può incidere."],
       ["19:45","🎉 Cena e serata da Andrés D.C. — Calle 82 #12-21, Zona T."]
     ],
+    scheduleDetails:{"10:30":"BOGOTÁ HIGHLIGHTS BIKE TOUR (PREPAGATO)\nPrenotazione ID: PEBOG1238489 · stato: programmato · 28 dicembre 2026, ore 10:30.\nPunto di ritrovo: Cra. 3 #12-42, La Candelaria, Bogotá. Totale pagato: 1.126.000 COP.\nIl tour si sovrappone alla passeggiata a piedi della mattina (Plaza Bolívar, Pasaje Rivas): da qui in poi gli orari successivi vanno confermati in base alla durata del tour."},
     todo:[
       "Acquistare in anticipo i biglietti online per il 28 dicembre: <a href=\"https://tiquetes.monserrate.co/\" target=\"_blank\" rel=\"noopener\">tiquetes.monserrate.co</a> (selezionare andata e ritorno e l'orario disponibile).",
       "Per 17 persone, verificare disponibilità e modalità di acquisto per il gruppo; il biglietto online riduce il tempo allo sportello ma non dà priorità alla fila d'imbarco.",
@@ -1203,13 +1205,14 @@ const STEP_ROUTES={
 2:{0:[["q","Chorro de Quevedo","Chorro de Quevedo, Bogotá, Colombia"]],
    1:[["dir","Chorro → Calle del Embudo","Chorro de Quevedo, Bogotá, Colombia","Calle del Embudo, La Candelaria, Bogotá, Colombia","walking"]],
    2:[["dir","Verso Plaza Bolívar","Calle del Embudo, La Candelaria, Bogotá, Colombia","Plaza de Bolívar, Bogotá, Colombia","walking"]],
-   3:[["dir","Verso Pasaje Rivas","Plaza de Bolívar, Bogotá, Colombia","Pasaje Rivas, Bogotá, Colombia","walking"]],
-   4:[["dir","Verso Museo Botero","Pasaje Rivas, Bogotá, Colombia","Museo Botero, Bogotá, Colombia","walking"]],
-   5:[["q","Ristoranti in Candelaria","restaurantes La Candelaria Bogotá"]],
-   6:[["dir","Museo Botero → Monserrate","Museo Botero, Bogotá, Colombia","Estación Teleférico Monserrate, Bogotá, Colombia","driving"]],
-   8:[["q","Cerro de Monserrate","Cerro de Monserrate, Bogotá, Colombia"]],
-   11:[["dir","Monserrate → Andrés D.C.","Estación Teleférico Monserrate, Bogotá, Colombia","4.6664071,-74.0544076","driving"]],
-   12:[["q","Andrés D.C.","4.6664071,-74.0544076"]]},
+   3:[["url","Bike Tour su Maps","https://maps.app.goo.gl/CHo3KStB7gzQbWip7"]],
+   4:[["dir","Verso Pasaje Rivas","Plaza de Bolívar, Bogotá, Colombia","Pasaje Rivas, Bogotá, Colombia","walking"]],
+   5:[["dir","Verso Museo Botero","Pasaje Rivas, Bogotá, Colombia","Museo Botero, Bogotá, Colombia","walking"]],
+   6:[["q","Ristoranti in Candelaria","restaurantes La Candelaria Bogotá"]],
+   7:[["dir","Museo Botero → Monserrate","Museo Botero, Bogotá, Colombia","Estación Teleférico Monserrate, Bogotá, Colombia","driving"]],
+   9:[["q","Cerro de Monserrate","Cerro de Monserrate, Bogotá, Colombia"]],
+   12:[["dir","Monserrate → Andrés D.C.","Estación Teleférico Monserrate, Bogotá, Colombia","4.6664071,-74.0544076","driving"]],
+   13:[["q","Andrés D.C.","4.6664071,-74.0544076"]]},
 3:{1:[["dir","Hotel → aeroporto El Dorado",BOG,"El Dorado International Airport, Bogotá, Colombia","driving"]],
    2:[["q","Aeroporto di Leticia","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
    4:[["dir","Aeroporto → glamping","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia","Finca Mambea, Leticia, Amazonas, Colombia","driving"]],
@@ -1273,6 +1276,7 @@ function stepMapsHtml(d,i){
       if(wp&&wp.length) u+="&waypoints="+encodeURIComponent(wp.join("|"));
       return `<a href="${u}" target="_blank" rel="noopener">🧭 ${label}</a>`;
     }
+    if(kind==="url") return `<a href="${a}" target="_blank" rel="noopener">🚲 ${label}</a>`;
     return `<a class="alt" href="${googleSearch(a)}" target="_blank" rel="noopener">📍 ${label}</a>`;
   }).join("");
   return `<div class="step-maps">${links}</div>`;
