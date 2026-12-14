@@ -167,6 +167,9 @@
   .after-dinner-box strong{display:block;color:#B85C08;margin-bottom:7px}
   .after-dinner-box ul{margin:9px 0 0;padding-left:20px}
   .after-dinner-box a{color:#A94F05;font-weight:700;text-decoration:underline}
+  .after-dinner-box.purple{background:#F3EDFF;border-color:#B49AEF;color:#3E2A6E}
+  .after-dinner-box.purple strong{color:#6B3FD1}
+  .after-dinner-box.purple a{color:#5B2FC0}
 
   .birthday-box{margin:18px 0 22px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,#b91c1c,#dc2626);color:#fff;box-shadow:0 8px 22px rgba(153,27,27,.18);display:flex;flex-direction:column;gap:4px;text-align:center}
   .birthday-box .birthday-label{font-size:11px;font-weight:800;letter-spacing:.12em;opacity:.9}
@@ -1064,6 +1067,15 @@ const DAYS = [
       "12:00–13:00":"ARRIVO E DEPOSITO BAGAGLI\nLa DMC vi accompagnerà in hotel per lasciare i bagagli e sistemarvi prima di iniziare la visita della città.",
       "14:15–17:45":"VISITA GUIDATA CON ESTER\nContatto: Ester · +57 315 667 7611. Partenza dall'hotel dove alloggerete a Cartagena, per circa 3 ore e mezza. Si visitano il quartiere di Getsemaní e il centro storico, con piazze, viuzze e monumenti, e si finisce sulle mura per aspettare il tramonto, intorno alle 17:45. Costo: 500.000 COP per tutto il gruppo (circa 140 €).\n\nEl Centro era storicamente il quartiere delle famiglie più agiate; San Diego era abitato soprattutto da commercianti e borghesia."
     },
+    afterDinnerTheme:"purple",
+    afterDinnerNote:"Dopo la cena delle 19:30, locali per ballare e bere a Getsemaní e nel centro storico. Salsa dal vivo soprattutto da Café Havana. Se vuoi, prenota prima il tavolo o arriva presto.",
+    afterDinnerOptions:[
+      ["Café Havana","salsa dal vivo ogni sera (chiuso il lunedì), ingresso circa 50.000 COP; si riempie, meglio prenotare. Il piano di sotto è un club vietato ai minori.","https://www.google.com/maps/search/?api=1&query=Cartagena&query_place_id=ChIJt-wvB54v9o4R5E1iRLI1WN4"],
+      ["Seven 7 Times","rooftop e discoteca nel seminterrato con DJ o show, aperto fino alle 4.","https://www.google.com/maps/search/?api=1&query=Cartagena&query_place_id=ChIJD8ylDUwv9o4RWe3hNH3BRBU"],
+      ["Casa Quiebracanto","salsa con balcone sulla città murata; ingresso a pagamento.","https://www.google.com/maps/search/?api=1&query=Cartagena&query_place_id=ChIJpTQ-iXUv9o4Rjpqsnzr-sFg"],
+      ["Vueltabajero Salsa Getsemaní","salsa con band dal vivo.","https://www.google.com/maps/search/?api=1&query=Cartagena&query_place_id=ChIJ58S-Ap4v9o4R2DnT0RJdXUE"],
+      ["Alquímico","cocktail bar su 3 piani con terrazza sul tetto: più per bere che per ballare.","https://www.google.com/maps/search/?api=1&query=Cartagena&query_place_id=ChIJ7zMvlZ8v9o4RWCwfENTkEbc"]
+    ],
     restaurantName:"Restaurante San Valentin", restaurantMenuUrl:"https://www.sanvalentincocinaytragos.com/es/menu", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=Restaurante+San+Valentin+via+Vicente+Garcia+Cl.+37+%232886+6-33+Cartagena+Colombia",
     reservation:{
       title:"PRENOTAZIONE CONFERMATA · RESTAURANTE SAN VALENTIN",
@@ -1527,7 +1539,7 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
           ${d.restaurantMenuUrl || d.restaurantMapsUrl ? `<div class="map-actions" style="margin-top:14px;">${d.restaurantMenuUrl ? `<a class="map-btn primary" href="${d.restaurantMenuUrl}" target="_blank" rel="noopener">🍽️ Apri il menù</a>` : ""}${d.restaurantMapsUrl ? `<a class="map-btn" href="${d.restaurantMapsUrl}" target="_blank" rel="noopener">📍 Posizione del ristorante</a>` : ""}</div>` : d.reservation.title.includes("VENITE A TROVARCI") ? `<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;"><a class="map-btn primary" href="https://www.sanvalentincocinaytragos.com/es/menu" target="_blank" rel="noopener">🍽️ Consulta il menù</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Venite+a+visitarnos%2C+Centro%2C+via+Vicente+Garc%C3%ADa%2C+Cl.+37+%232886+6-33%2C+Cartagena%2C+Colombia" target="_blank" rel="noopener">📍 Posizione del ristorante</a></div>` : ``}
         </div>` : ``}
         ${d.restaurantCard ? `<div class="note-box" style="margin:18px 0; padding:18px; border:1px solid rgba(190,35,45,.55); background:rgba(190,35,45,.09); border-radius:14px; line-height:1.6;"><strong style="display:block; color:#b4232f; font-size:17px;">${d.restaurantCard.title}</strong><div style="margin:4px 0 12px; color:var(--muted);">${d.restaurantCard.subtitle}</div><div class="map-actions"><a class="map-btn primary" href="${d.restaurantCard.menuUrl}" target="_blank" rel="noopener">🍽️ Apri il menù</a><a class="map-btn" href="${d.restaurantCard.mapsUrl}" target="_blank" rel="noopener">📍 Posizione del locale</a></div></div>` : ``}
-        ${d.afterDinnerNote ? `<div class="after-dinner-box"><strong>🌙 DOPO CENA — POSSIBILI OPZIONI</strong><div>${d.afterDinnerNote}</div><ul>${d.afterDinnerOptions.map(([name,description,url])=>`<li><b>${name}</b> — ${description} <a href="${url}" target="_blank" rel="noopener">Apri Google Maps ↗</a></li>`).join("")}</ul></div>` : ""}
+        ${d.afterDinnerNote ? `<div class="after-dinner-box${d.afterDinnerTheme==='purple'?' purple':''}"><strong>🌙 DOPO CENA — POSSIBILI OPZIONI</strong><div>${d.afterDinnerNote}</div><ul>${d.afterDinnerOptions.map(([name,description,url])=>`<li><b>${name}</b> — ${description} <a href="${url}" target="_blank" rel="noopener">Apri Google Maps ↗</a></li>`).join("")}</ul></div>` : ""}
       </div>
       <div>
         <div class="side-card">
