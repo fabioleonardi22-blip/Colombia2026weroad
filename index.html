@@ -600,6 +600,27 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
   .destination-body h4,.zone-card h4{font-size:22px!important}
 }
 </style>
+<style>
+/* Orologi Colombia / Italia nell'hero */
+.tz-boxes{display:flex;gap:14px;margin-top:24px;flex-wrap:wrap}
+.tz-box{display:flex;align-items:center;gap:12px;min-width:196px;padding:12px 18px 12px 14px;border-radius:14px;background:rgba(10,24,36,.46);border:1px solid rgba(250,247,242,.24);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.22);color:#faf7f2}
+.tz-flag{font-size:28px;line-height:1}
+.tz-label{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--sand,#e9d9b8)}
+.tz-time{font-family:Georgia,serif;font-weight:700;font-size:30px;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.tz-meta{font-size:11.5px;color:rgba(250,247,242,.72);margin-top:2px}
+.tz-meta span{text-transform:none}
+#tzCoDate,#tzItDate{text-transform:capitalize!important}
+.tz-utc{margin-top:0!important;opacity:.85}
+.tz-boxes+.route-strip{margin-top:22px}
+@media(max-width:520px){
+  .tz-boxes{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin-top:18px!important;width:100%}
+  .tz-box{min-width:0;padding:10px 10px!important;gap:8px}
+  .tz-flag{font-size:22px}
+  .tz-time{font-size:24px}
+  .tz-meta{font-size:10.5px}
+}
+</style>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><clipPath id='c'><rect width='64' height='64' rx='12'/></clipPath><g clip-path='url(#c)'><rect width='64' height='32' fill='%23FCD116'/><rect y='32' width='64' height='16' fill='%23003893'/><rect y='48' width='64' height='16' fill='%23CE1126'/></g></svg>">
@@ -629,6 +650,16 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
   <div class="hero-body">
     <h1>Colombia Expedition</h1>
     <p class="sub">13 giorni tra Bogotá, l'Amazzonia, l'asse del caffè, Medellín, Guatapé, Cartagena e i Caraibi di San Andrés · 27 dicembre – 8 gennaio. Programma operativo con orari, contatti e note per il coordinatore.</p>
+    <div class="tz-boxes" id="tzBoxes" translate="no">
+      <div class="tz-box tz-co">
+        <span class="tz-flag" aria-hidden="true">🇨🇴</span>
+        <div class="tz-info"><div class="tz-label">Colombia</div><div class="tz-time" id="tzCoTime">--:--</div><div class="tz-meta"><span id="tzCoDate"></span></div><div class="tz-meta tz-utc"><span id="tzCoUtc">UTC−5</span></div></div>
+      </div>
+      <div class="tz-box tz-it">
+        <span class="tz-flag" aria-hidden="true">🇮🇹</span>
+        <div class="tz-info"><div class="tz-label">Italia</div><div class="tz-time" id="tzItTime">--:--</div><div class="tz-meta"><span id="tzItDate"></span></div><div class="tz-meta tz-utc"><span id="tzItDiff">UTC+1 · +6 ore</span></div></div>
+      </div>
+    </div>
     <div class="route-strip" id="routeStrip"></div>
   </div>
 </div>
@@ -1381,6 +1412,29 @@ function renderScheduleWithRoutes(d){
     btn.href='https://weroad2026colombia-vercel-app.translate.goog/?_x_tr_sl=it&_x_tr_tl=es&_x_tr_hl=es&_x_tr_pto=wapp';
     btn.target='_blank';
   }
+})();
+
+// Orologi Colombia / Italia
+(function(){
+  const COL='America/Bogota', ITA='Europe/Rome';
+  const el=id=>document.getElementById(id);
+  if(!el('tzCoTime')) return;
+  const fmtT=tz=>new Intl.DateTimeFormat('it-IT',{timeZone:tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const fmtD=tz=>new Intl.DateTimeFormat('it-IT',{timeZone:tz,weekday:'short',day:'numeric',month:'short'});
+  const tCo=fmtT(COL),tIt=fmtT(ITA),dCo=fmtD(COL),dIt=fmtD(ITA);
+  const offMin=(tz,d)=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(d).reduce((a,x)=>(a[x.type]=+x.value,a),{});return Math.round((Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)-Math.floor(d.getTime()/1000)*1000)/60000)};
+  const utc=m=>'UTC'+(m<0?'−':'+')+Math.abs(m/60);
+  function tick(){
+    const d=new Date();
+    el('tzCoTime').textContent=tCo.format(d);
+    el('tzItTime').textContent=tIt.format(d);
+    el('tzCoDate').textContent=dCo.format(d).replace('.','');
+    el('tzItDate').textContent=dIt.format(d).replace('.','');
+    const oc=offMin(COL,d),oi=offMin(ITA,d),diff=(oi-oc)/60;
+    el('tzCoUtc').textContent=utc(oc);
+    el('tzItDiff').textContent=utc(oi)+' · '+(diff>=0?'+':'−')+Math.abs(diff)+' ore';
+  }
+  tick(); setInterval(tick,1000);
 })();
 
 // Route strip
