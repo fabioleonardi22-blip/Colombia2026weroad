@@ -1645,7 +1645,7 @@ function selectTab(id){
   document.getElementById('panel-'+id).classList.add('active');
   const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`);
   if(btn){ btn.classList.add('active'); btn.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'}); }
-  window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop, behavior:'smooth'});
+  window.scrollTo({top: String(id)==='overview' ? 0 : document.querySelector('.tabs-wrap').offsetTop, behavior:'smooth'});
 }
 const _originalSelectTab = selectTab;
 selectTab = function(id){
