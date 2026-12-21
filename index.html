@@ -1172,21 +1172,21 @@ const DAYS = [
     contacts:[["Dreamer Beach Club / Michele","+57 321 838 3458"],["San Andrés Vibes","+57 315 303 9469"]]
   },
   {
-    id:12, date:"7 gen", dest:"San Andrés", focus:"Johnny Cay + spiagge + tramonto caraibico", map:"Johnny Cay, San Andres, Colombia",
+    id:12, date:"7 gen", dest:"San Andrés", focus:"Giro dell'isola in buggy + tramonto + cena al Coco Loco", map:"San Andres, Colombia",
     schedule:[
-      ["08:30","Colazione."],
-      ["09:00","Partenza verso il molo."],
-      ["09:30","Barca per Johnny Cay (traversata indicativa di circa 10 minuti)."],
-      ["10:00–13:00","🏝️ Johnny Cay: spiaggia, bagni e relax."],
-      ["13:00","🍽️ Pranzo sull'isola oppure rientro (da concordare)."],
-      ["Pomeriggio","🌴 Relax a Spratt Bight oppure Rocky Cay e zona sud-est."],
-      ["Tramonto","🌅 Massaly Ocean Lounge: bagno, musica e drink; oppure Booby Rock per un tramonto sul lato ovest."],
-      ["Sera","🍽️ CENA FINALE DA DEFINIRE"]
+      ["09:00","🚙 Ritiro dei buggy (mulitas) in centro e partenza."],
+      ["09:30–12:00","🏖️ Tappa 1 · Playa San Luis: mare e relax."],
+      ["12:00–13:30","🍽️ Pranzo da Donde Francesca, San Luis."],
+      ["13:45–15:00","🌴 Tappa 2 · Playa de las Palmeras e drink all'Hoyo Soplador."],
+      ["15:15–17:00","🤿 Tappa 3 · West View: snorkeling e scivolo (10.000 COP a testa)."],
+      ["17:00–18:15","🌅 Tappa 4 · Drink al tramonto al Massally Ocean Lounge (2 minuti a piedi)."],
+      ["18:15","🚙 Rientro in centro e riconsegna dei buggy."],
+      ["Sera","🍽️ Cena al Coco Loco."]
     ],
-    todo:["Organizzare la barca per Johnny Cay tramite San Andrés Vibes o operatori locali autorizzati.","Verificare condizioni del mare, orari di partenza e rientro e disponibilità delle imbarcazioni."],
-    optional:["Giornata panoramica e rilassata: non sovraccaricare il programma.","Per il pomeriggio scegliere Spratt Bight (lettini, cocktail e shopping) oppure Rocky Cay (spiaggia e mare).","Per il tramonto scegliere Massaly Ocean Lounge oppure Booby Rock."],
-    notes:["La traversata per Johnny Cay dura indicativamente circa 10 minuti; orari e operatività dipendono dalle condizioni del mare."],
-    contacts:[["San Andrés Vibes","+57 315 303 9469"]]
+    restaurantCard:{title:"Coco Loco",subtitle:"Cena · Calle 1 #168, San Andrés",menuUrl:"",mapsUrl:"https://www.google.com/maps/search/?api=1&query=Coco%20Loco%20San%20Andr%C3%A9s&query_place_id=ChIJWbMdH1WvBY8RWyb1RKIV8mc"},
+    todo:["Prenotare i buggy per tutto il gruppo e concordare la riconsegna dopo il tramonto (verso le 19:00).","Prenotare il pranzo da Donde Francesca (+57 318 6168547).","Confermare con il Coco Loco la cena: risulta come discoteca con apertura alle 22:00."],
+    notes:["Chi guida deve avere la patente; il pieno di benzina di solito non è incluso.","Portare maschera, scarpe da scoglio e contanti.","All'Hoyo Soplador chiedere il prezzo del drink prima di ordinare.","Orari indicativi: verificare sul posto la chiusura di West View."],
+    contacts:[["Donde Francesca","+57 318 6168547"],["Coco Loco","+57 316 7017037"],["San Andrés Vibes (noleggio buggy)","+57 315 303 9469"]]
   },
   {
     id:13, date:"8 gen", dest:"San Andrés", focus:"Saluti e partenza", map:"Gustavo Rojas Pinilla International Airport, San Andrés, Colombia",
@@ -1210,7 +1210,7 @@ const CHECKLIST = [
   "Confermare programma Amazzonia e rooming",
   "Prenotare/riconfermare attività Cartagena",
   "Contattare Banda Dive e confermare prezzo/orario",
-  "Organizzare Cayo Acuario / Johnny Cay",
+  "Organizzare Cayo Acuario / buggy San Andrés",
   "Ricordare cash per Amazzonia e Tarjeta de Turismo San Andrés",
   "Verificare powerbank, repellente, torcia frontale e adattatore",
   "Verificare lavanderia alternativa a Medellín"
@@ -1237,7 +1237,7 @@ const GOOGLE_ROUTES={
 9:["José María Córdova International Airport, Colombia","Ciudad Amurallada, Cartagena, Colombia",["Rafael Núñez International Airport, Cartagena, Colombia"]],
 10:["Rafael Núñez International Airport, Cartagena, Colombia","Spratt Bay, San Andrés, Colombia",["Gustavo Rojas Pinilla International Airport, San Andrés, Colombia"]],
 11:["Spratt Bay, San Andrés, Colombia","Cayo Acuario, San Andrés, Colombia",[]],
-12:["Spratt Bay, San Andrés, Colombia","Johnny Cay, San Andrés, Colombia",[]],
+12:["Spratt Bight, San Andrés, Colombia","Spratt Bight, San Andrés, Colombia",["Donde Francesca, San Luis, San Andrés, Colombia","Palm Road (calle de las palmas), San Andrés, Colombia","Hoyo Soplador, San Andrés, Colombia","Eco Parque West View, San Andrés, Colombia","Massally Ocean Lounge, San Andrés, Colombia"]],
 13:["Spratt Bay, San Andrés, Colombia","Gustavo Rojas Pinilla International Airport, San Andrés, Colombia",[]]};
 function routeForDay(d){const r=GOOGLE_ROUTES[d.id];return r?googleDirections(r[0],r[1],r[2]):googleSearch(d.map);}
 function routeEmbedForDay(d){const r=GOOGLE_ROUTES[d.id];return r?googleDirectionsEmbed(r[0],r[1],r[2]):mapEmbed(d.map);}
@@ -1338,10 +1338,14 @@ const STEP_ROUTES={
    3:[["q","Cayo Acuario","Cayo Acuario, San Andrés, Colombia"]],
    5:[["q","Haynes Cay","Haynes Cay, San Andrés, Colombia"]],
    8:[["q","Freedom Bar","Freedom Bar San Andrés"]]},
-12:{2:[["q","Spratt Bight","Spratt Bight, San Andrés, Colombia"]],
-   3:[["q","Johnny Cay","Johnny Cay, San Andrés, Colombia"]],
-   6:[["q","Spratt Bight","Spratt Bight, San Andrés, Colombia"],["q","Rocky Cay","Rocky Cay, San Andrés, Colombia"]],
-   7:[["q","Massaly Ocean Lounge","Massaly Ocean Lounge San Andrés"],["q","Booby Rock","Booby Rock San Andrés"]]},
+12:{0:[["dir","Giro completo in buggy","Spratt Bight, San Andrés, Colombia","Spratt Bight, San Andrés, Colombia","driving",["Donde Francesca, San Luis, San Andrés, Colombia","Palm Road (calle de las palmas), San Andrés, Colombia","Hoyo Soplador, San Andrés, Colombia","Eco Parque West View, San Andrés, Colombia","Massally Ocean Lounge, San Andrés, Colombia"]]],
+   1:[["dir","Centro → Playa San Luis","Spratt Bight, San Andrés, Colombia","Playa San Luis, San Andrés, Colombia","driving"]],
+   2:[["q","Donde Francesca","Donde Francesca, San Luis, San Andrés, Colombia"]],
+   3:[["q","Palm Road","Palm Road (calle de las palmas), San Andrés, Colombia"],["q","Hoyo Soplador","Hoyo Soplador, San Andrés, Colombia"]],
+   4:[["q","West View","Eco Parque West View, San Andrés, Colombia"]],
+   5:[["q","Massally Ocean Lounge","Massally Ocean Lounge, San Andrés, Colombia"]],
+   6:[["dir","Rientro in centro","Massally Ocean Lounge, San Andrés, Colombia","Spratt Bight, San Andrés, Colombia","driving"]],
+   7:[["q","Coco Loco","Coco Loco, Calle 1 #168, San Andrés, Colombia"]]},
 13:{2:[["dir","Hotel → aeroporto",SAN,"Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia","driving"]],
    3:[["q","Aeroporto di San Andrés","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]]}
 };
@@ -1592,7 +1596,7 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
           <p style="margin:12px 0 0;"><b>${d.reservation.reminder}</b></p>
           ${d.restaurantMenuUrl || d.restaurantMapsUrl ? `<div class="map-actions" style="margin-top:14px;">${d.restaurantMenuUrl ? `<a class="map-btn primary" href="${d.restaurantMenuUrl}" target="_blank" rel="noopener">🍽️ Apri il menù</a>` : ""}${d.restaurantMapsUrl ? `<a class="map-btn" href="${d.restaurantMapsUrl}" target="_blank" rel="noopener">📍 Posizione del ristorante</a>` : ""}</div>` : d.reservation.title.includes("VENITE A TROVARCI") ? `<div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px;"><a class="map-btn primary" href="https://www.sanvalentincocinaytragos.com/es/menu" target="_blank" rel="noopener">🍽️ Consulta il menù</a><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=Venite+a+visitarnos%2C+Centro%2C+via+Vicente+Garc%C3%ADa%2C+Cl.+37+%232886+6-33%2C+Cartagena%2C+Colombia" target="_blank" rel="noopener">📍 Posizione del ristorante</a></div>` : ``}
         </div>` : ``}
-        ${d.restaurantCard ? `<div class="note-box" style="margin:18px 0; padding:18px; border:1px solid rgba(190,35,45,.55); background:rgba(190,35,45,.09); border-radius:14px; line-height:1.6;"><strong style="display:block; color:#b4232f; font-size:17px;">${d.restaurantCard.title}</strong><div style="margin:4px 0 12px; color:var(--muted);">${d.restaurantCard.subtitle}</div><div class="map-actions"><a class="map-btn primary" href="${d.restaurantCard.menuUrl}" target="_blank" rel="noopener">🍽️ Apri il menù</a><a class="map-btn" href="${d.restaurantCard.mapsUrl}" target="_blank" rel="noopener">📍 Posizione del locale</a></div></div>` : ``}
+        ${d.restaurantCard ? `<div class="note-box" style="margin:18px 0; padding:18px; border:1px solid rgba(190,35,45,.55); background:rgba(190,35,45,.09); border-radius:14px; line-height:1.6;"><strong style="display:block; color:#b4232f; font-size:17px;">${d.restaurantCard.title}</strong><div style="margin:4px 0 12px; color:var(--muted);">${d.restaurantCard.subtitle}</div><div class="map-actions">${d.restaurantCard.menuUrl ? `<a class="map-btn primary" href="${d.restaurantCard.menuUrl}" target="_blank" rel="noopener">🍽️ Apri il menù</a>` : `<span class="map-btn" aria-disabled="true" style="opacity:.55; cursor:default;">🍽️ Menù in arrivo</span>`}<a class="map-btn" href="${d.restaurantCard.mapsUrl}" target="_blank" rel="noopener">📍 Posizione del locale</a></div></div>` : ``}
         ${d.afterDinnerNote ? `<div class="after-dinner-box${d.afterDinnerTheme==='purple'?' purple':''}"><strong>🌙 DOPO CENA — POSSIBILI OPZIONI</strong><div>${d.afterDinnerNote}</div><ul>${d.afterDinnerOptions.map(([name,description,url])=>`<li><b>${name}</b> — ${description} <a href="${url}" target="_blank" rel="noopener">Apri Google Maps ↗</a></li>`).join("")}</ul></div>` : ""}
       </div>
       <div>
