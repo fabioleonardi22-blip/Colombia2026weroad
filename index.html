@@ -746,6 +746,11 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
     </section>
 
     <section class="home-section">
+      <div class="home-section-head"><div><h3>Hotel del viaggio</h3><p class="section-sub">Tutte le sistemazioni, dal 27 dicembre all'8 gennaio.</p></div></div>
+      <div id="hotelSummary"></div>
+    </section>
+
+    <section class="home-section">
       <div class="home-section-head"><div><h3>Checklist coordinatore</h3><p class="section-sub">Le verifiche operative già previste nel Travel Diary.</p></div></div>
       <div class="side-card"><ul class="checklist" id="checklist"></ul></div>
     </section>
@@ -1270,8 +1275,24 @@ function dayRouteLegs(d){
 // ===== Percorsi Google Maps per ogni tappa del Day by Day =====
 // Voce: ["dir", etichetta, partenza, arrivo, modalità(walking|driving|transit), [waypoint]] oppure ["q", etichetta, ricerca]
 const BOG="La Candelaria, Bogotá, Colombia", SAL="Plaza Principal, Salento, Quindío, Colombia", MED="Provenza, El Poblado, Medellín, Colombia", CTG="Torre del Reloj, Cartagena, Colombia", SAN="Spratt Bight, San Andrés, Colombia";
+const HOTELS=[{"i": 1, "o": 3, "name": "Andes Plaza", "city": "Bogotá", "addr": "Ak 15 #100-11", "meals": "Colazione", "cin": "27/12", "cout": "29/12", "nights": 2, "url": "https://www.google.com/maps/search/?api=1&query=Andes%20Plaza%2C%20Ak%2015%20%23100-11"}, {"i": 3, "o": 4, "name": "Eco Hostel Renase", "city": "Amazzonia", "addr": "Kilómetro 10.5, vía Tarapacá, Leticia, Amazonas", "meals": "Colazione e cena", "cin": "29/12", "cout": "30/12", "nights": 1, "url": "https://www.google.com/maps/search/?api=1&query=Eco%20Hostel%20Renase%2C%20Kil%C3%B3metro%2010.5%2C%20v%C3%ADa%20Tarapac%C3%A1%2C%20Leticia%2C%20Amazonas"}, {"i": 4, "o": 5, "name": "Reserva Natural Marashá", "city": "Amazzonia", "addr": "Santa Rosa de Yavarí 16250, Perú", "meals": "Colazione, pranzo e cena", "cin": "30/12", "cout": "31/12", "nights": 1, "url": "https://www.google.com/maps/search/?api=1&query=Reserva%20Natural%20Marash%C3%A1%2C%20Santa%20Rosa%20de%20Yavar%C3%AD%2016250%2C%20Per%C3%BA"}, {"i": 5, "o": 7, "name": "Viajero Hostels Salento", "city": "Salento", "addr": "Cra. 9 #7-23, Salento, Quindío", "meals": "Colazione", "cin": "31/12", "cout": "02/01", "nights": 2, "url": "https://www.google.com/maps/search/?api=1&query=Viajero%20Hostels%20Salento%2C%20Cra.%209%20%237-23%2C%20Salento%2C%20Quind%C3%ADo"}, {"i": 7, "o": 9, "name": "Hotel Bh El Poblado", "city": "Medellín", "addr": "Carrera 43 #9 Sur-35, El Poblado, Medellín", "meals": "Colazione", "cin": "02/01", "cout": "04/01", "nights": 2, "url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Bh%20El%20Poblado%2C%20Carrera%2043%20%239%20Sur-35%2C%20El%20Poblado%2C%20Medell%C3%ADn"}, {"i": 9, "o": 10, "name": "Hotel Pedro de Heredia", "city": "Cartagena", "addr": "Calle 1ra de Badillo #35-74, Centro Histórico, Cartagena", "meals": "Colazione", "cin": "04/01", "cout": "05/01", "nights": 1, "url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Pedro%20de%20Heredia%2C%20Calle%201ra%20de%20Badillo%20%2335-74%2C%20Centro%20Hist%C3%B3rico%2C%20Cartagena"}, {"i": 10, "o": 13, "name": "Viajero San Andrés Hostel", "city": "San Andrés", "addr": "Av. 20 de Julio #3A-122, San Andrés", "meals": "Colazione", "cin": "05/01", "cout": "08/01", "nights": 3, "url": "https://www.google.com/maps/search/?api=1&query=Viajero%20San%20Andr%C3%A9s%20Hostel%2C%20Av.%2020%20de%20Julio%20%233A-122%2C%20San%20Andr%C3%A9s"}];
+function hotelRowHtml(h,label){
+  return `<div style="margin-top:12px;">${label?`<small style="font-weight:800; letter-spacing:.5px; color:#1673A8;">${label}</small><br>`:""}<b>${h.name}</b><br>${h.addr}<br><span style="font-size:13px;">Check-in ${h.cin} · Check-out ${h.cout} · ${h.nights} ${h.nights>1?"notti":"notte"}<br>🍽️ ${h.meals}</span><br><a href="${h.url}" target="_blank" rel="noopener">📍 Apri in Google Maps ↗</a></div>`;
+}
+function hotelBoxHtml(rows,title){
+  return `<div class="note-box hotel-box" style="margin:18px 0; padding:16px 18px; border:2px solid #4FB3E8; background:rgba(79,179,232,.15); border-radius:14px; line-height:1.55;"><strong style="display:block; color:#1673A8; font-size:15px;">${title}</strong>${rows}</div>`;
+}
+function dayHotelHtml(id){
+  const rows=HOTELS.map(h=>{
+    if(h.o===id) return hotelRowHtml(h,"CHECK-OUT");
+    if(h.i===id) return hotelRowHtml(h,"CHECK-IN · STANOTTE");
+    if(id>h.i && id<h.o) return hotelRowHtml(h,"STANOTTE");
+    return "";
+  }).join("");
+  return rows?hotelBoxHtml(rows,"🏨 HOTEL"):"";
+}
 const STEP_ROUTES={
-1:{0:[["dir","Aeroporto → hotel (Candelaria)","El Dorado International Airport, Bogotá, Colombia",BOG,"driving"]],
+1:{0:[["dir","Aeroporto → hotel Andes Plaza","El Dorado International Airport, Bogotá, Colombia","Andes Plaza, Ak 15 #100-11, Bogotá, Colombia","driving"]],
    2:[["dir","Plaza Bolívar → Origen Bistró","Plaza de Bolívar, Bogotá, Colombia","Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia","walking"]],
    3:[["q","Gaira Café Cumbia House","Gaira Café Cumbia House Bogotá"],["q","THEATRON","THEATRON Bogotá"]]},
 2:{2:[["q","Bike point (sede del tour)","Cra. 3 #12-42, La Candelaria, Bogotá, Colombia"]],
@@ -1301,9 +1322,9 @@ const STEP_ROUTES={
    27:[["q","Cerro de Monserrate","Cerro de Monserrate, Bogotá, Colombia"]],
    30:[["dir","Monserrate → Andrés D.C.","Estación Teleférico Monserrate, Bogotá, Colombia","4.6664071,-74.0544076","driving"]],
    31:[["q","Andrés D.C.","4.6664071,-74.0544076"]]},
-3:{2:[["dir", "Hotel → aeroporto El Dorado", "La Candelaria, Bogotá, Colombia", "El Dorado International Airport, Bogotá, Colombia", "driving"]],
+3:{2:[["dir", "Hotel → aeroporto El Dorado", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "El Dorado International Airport, Bogotá, Colombia", "driving"]],
    4:[["q", "Aeroporto di Leticia", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
-   6:[["dir", "Aeroporto → glamping", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia", "Finca Mambea, Leticia, Amazonas, Colombia", "driving"]]},
+   6:[["dir", "Aeroporto → glamping", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia", "Eco Hostel Renase, Km 10.5 vía Tarapacá, Leticia, Colombia", "driving"]]},
 4:{1:[["dir","Leticia → Riserva Marasha","Leticia, Amazonas, Colombia","Reserva Natural Marasha, Amazonas, Colombia","driving"]],
    3:[["q","Riserva Marasha","Reserva Natural Marasha, Amazonas, Colombia"]]},
 5:{1:[["dir", "Riserva Marashá → aeroporto", "Reserva Natural Marasha, Amazonas, Colombia", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia", "driving"]],
@@ -1332,16 +1353,16 @@ const STEP_ROUTES={
    6:[["q","Giro in barca – diga","paseo en barco embalse Guatapé"]],
    7:[["dir","Guatapé → Medellín","Guatapé, Antioquia, Colombia","Medellín, Colombia","driving"]],
    8:[["q","Bastardo Provenza","Bastardo Provenza Medellín"]]},
-9:{1:[["dir", "Hotel → aeroporto", "Provenza, El Poblado, Medellín, Colombia", "Aeropuerto Internacional José María Córdova, Rionegro, Colombia", "driving"]],
+9:{1:[["dir", "Hotel → aeroporto", "Hotel Bh El Poblado, Carrera 43 #9 Sur-35, Medellín, Colombia", "Aeropuerto Internacional José María Córdova, Rionegro, Colombia", "driving"]],
    3:[["q", "Aeroporto di Cartagena", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
-   4:[["dir", "Aeroporto → Centro storico", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia", "Torre del Reloj, Cartagena, Colombia", "driving"]],
+   4:[["dir", "Aeroporto → Centro storico", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia", "Hotel Pedro de Heredia, Calle 1ra de Badillo #35-74, Cartagena, Colombia", "driving"]],
    7:[["dir","Giro Ciudad Amurallada",CTG,"Getsemaní, Cartagena, Colombia","walking",["Plaza de San Pedro Claver, Cartagena, Colombia","Plaza de Bolívar, Cartagena, Colombia","Plaza de la Trinidad, Getsemaní, Cartagena, Colombia"]]],
    8:[["q","Mura di Cartagena (tramonto)","Murallas de Cartagena, Cartagena, Colombia"]],
    10:[["q","Restaurante San Valentín","Restaurante San Valentin Cartagena Calle 37 2-886"]],
    11:[["q","Alquímico","Alquímico Cartagena"],["q","Café Havana","Café Havana Getsemaní Cartagena"],["q","Getsemaní","Getsemaní, Cartagena, Colombia"]]},
-10:{1:[["dir", "Hotel → aeroporto", "Torre del Reloj, Cartagena, Colombia", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia", "driving"]],
+10:{1:[["dir", "Hotel → aeroporto", "Hotel Pedro de Heredia, Calle 1ra de Badillo #35-74, Cartagena, Colombia", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia", "driving"]],
    3:[["q", "Aeroporto di San Andrés", "Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]],
-   4:[["dir", "Aeroporto → Spratt Bight", "Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia", "Spratt Bight, San Andrés, Colombia", "driving"]],
+   4:[["dir", "Aeroporto → hostel Viajero", "Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia", "Viajero San Andrés Hostel, Av. 20 de Julio #3A-122, San Andrés, Colombia", "driving"]],
    6:[["q","Spratt Bay","Spratt Bay, San Andrés, Colombia"]],
    8:[["q","Bocca de Oro","Bocca de Oro San Andrés"]],
    9:[["q","Coco Loco","Coco Loco San Andrés"],["q","Neptuno","Neptuno Club San Andrés"],["q","Island Dream","Island Dream San Andrés"]]},
@@ -1357,7 +1378,7 @@ const STEP_ROUTES={
    5:[["q","Massally Ocean Lounge","Massally Ocean Lounge, San Andrés, Colombia"]],
    6:[["dir","Rientro in centro","Massally Ocean Lounge, San Andrés, Colombia","Spratt Bight, San Andrés, Colombia","driving"]],
    7:[["q","Cocoplum","Hotel Cocoplum Beach, San Andrés, Colombia"]]},
-13:{2:[["dir","Hotel → aeroporto",SAN,"Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia","driving"]],
+13:{2:[["dir","Hotel → aeroporto","Viajero San Andrés Hostel, Av. 20 de Julio #3A-122, San Andrés, Colombia","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia","driving"]],
    3:[["q","Aeroporto di San Andrés","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]]}
 };
 function stepMapsHtml(d,i){
@@ -1451,6 +1472,10 @@ function renderScheduleWithRoutes(d){
   }
   tick(); setInterval(tick,1000);
 })();
+
+// Riepilogo hotel in Home
+const hotelSummary=document.getElementById('hotelSummary');
+if(hotelSummary) hotelSummary.innerHTML=hotelBoxHtml(HOTELS.map(h=>hotelRowHtml(h,h.city.toUpperCase())).join(""),"🏨 TUTTI GLI HOTEL");
 
 // Route strip
 const routeStrip = document.getElementById('routeStrip');
@@ -1569,6 +1594,8 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
       ${d.flights.map(f=>`<div style="margin-top:10px;"><b>${f.code} · ${f.frm} → ${f.to}</b><br>Partenza <b>${f.dep}</b> · Arrivo <b>${f.arr}</b></div>`).join("")}
       <div style="margin-top:10px; font-size:13px;">🎒 Bagaglio: oggetto personale + valigia in stiva da 23 kg</div>
     </div>` : ``}
+
+    ${dayHotelHtml(d.id)}
 
     <div class="grid">
       <div>
