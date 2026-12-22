@@ -953,19 +953,21 @@ const DAYS = [
   },
   {
     id:3, date:"29 dic", dest:"Amazzonia", focus:"Bogotá → Leticia → Finca Mambea", map:"Leticia, Amazonas, Colombia",
+    flights:[{"code": "AV 9408", "frm": "Bogotá", "to": "Leticia", "dep": "14:45", "arr": "16:50", "land": false}],
     schedule:[
-      ["05:30","Sveglia."],
-      ["06:00","Transfer hotel → aeroporto."],
-      ["Mattina","✈️ Volo Bogotá → Leticia."],
-      ["Arrivo","💵 Pagamento della tassa di soggiorno a Leticia (vedi box). Incontro con DMC."],
-      ["11:00–12:00","Transfer aeroporto → glamping (~30 min): pagamento alla DMC (vedi box), check-in/pranzo."],
-      ["13:00–17:00","🌿 Casa del Conocimiento Wibuku – El Ojo del Jaguar: esperienza immersiva per conoscere territorio, storia, cultura, conoscenze ancestrali e pratiche tradizionali della comunità."],
-      ["17:00–18:00","Rientro alla struttura."],
-      ["20:00","🍽️ Cena tipica."],
-      ["21:30","🔥 Falò, amache, musica e stelle."],
-      ["23:00","🛏️ Pernottamento al Renase Hostel (sistemazione essenziale tipica della regione amazzonica)."]
+      ["08:00", "Colazione."],
+      ["Mattina", "Mattinata libera a Bogotá e check-out."],
+      ["11:45", "🚐 Transfer hotel → aeroporto El Dorado."],
+      ["12:45", "Arrivo in aeroporto e consegna bagagli."],
+      ["14:45–16:50", "✈️ Volo AV 9408 Bogotá → Leticia."],
+      ["16:50–17:30", "💵 Pagamento della tassa di soggiorno a Leticia (vedi box), ritiro bagagli e incontro con DMC."],
+      ["17:30–18:00", "🚐 Transfer aeroporto → glamping (~30 min): pagamento alla DMC (vedi box)."],
+      ["18:00–20:00", "Check-in e relax."],
+      ["20:00", "🍽️ Cena tipica."],
+      ["21:30", "🔥 Falò, amache, musica e stelle."],
+      ["23:00", "🛏️ Pernottamento al Renase Hostel (sistemazione essenziale tipica della regione amazzonica)."]
     ],
-    todo:["Confermare programma con DMC.","Portare acqua 1,5–2 L, repellente, costume, asciugamano, sali minerali e torcia frontale."],
+    todo:["Riprogrammare con la DMC l'esperienza Wibuku – El Ojo del Jaguar: con l'arrivo alle 16:50 non è possibile il 29.","Confermare programma con DMC.","Portare acqua 1,5–2 L, repellente, costume, asciugamano, sali minerali e torcia frontale."],
     notes:["Esperienza WILD: servizi più basic, telefono a tratti, prese limitate.","Acqua doccia tiepida."],
     contacts:[],
     cashFee:{title:"TASSA DI SOGGIORNO — LETICIA",amount:"50.000 COP/pax",payment:"SOLO IN CONTANTI"},
@@ -994,20 +996,23 @@ const DAYS = [
   },
   {
     id:5, date:"31 dic", dest:"Salento", focus:"Amazzonia → Pereira → Salento", map:"Salento, Quindio, Colombia",
-    scheduleDetails:{"07:30":"TRANSFER PER L’AEROPORTO DI LETICIA E VOLO PER PEREIRA\nSe il volo sarà in tarda mattinata, possibile visita facoltativa a Tabatinga, in Brasile (extra cassa comune: 200 COP a persona), massimo un’ora: assaggio di una caipirinha e foto sotto la scritta della città. Arrivate in aeroporto circa 2 ore prima del volo. Di solito si fa scalo a Bogotá: prevedete un pranzo veloce in aeroporto. L’arrivo sarà a Pereira (opzione più frequente) oppure ad Armenia.","13:30–14:30":"TRANSFER DA PEREIRA A SALENTO\nIl trasferimento dura circa un’ora. Se i tempi lo consentono, possibile sosta facoltativa di un’ora a Filandia, cittadina coloniale dalle case colorate e fiorite. Costo indicativo: 56 USD per tutto il gruppo.","16:30–18:00":"TRAMONTO AL MIRADOR\nSe arriveremo in tempo, potremo salire al Mirador per ammirare il panorama su Salento e dintorni. Essendo la sera di Capodanno, programma e orari saranno da confermare.","19:00":"CENA DI CAPODANNO\nSalento è un paese vivace, con case colorate, ostelli, bar e ristoranti. Possibili opzioni: Café Bernabé Gourmet, La Casona (da provare la Bandeja Paisa), Camino Real, Etnia Arte y Sabor oppure il ristorante dell’ostello Viajero. Da verificare in base a disponibilità.","21:30":"DOPO CENA E FESTEGGIAMENTI\nIl centro è piccolo e si gira comodamente a piedi; ci sono numerosi bar con musica. Tra i locali più frequentati: Mojiteria Resto-bar Havana Club."},
+    scheduleDetails:{"06:00":"PARTENZA DALLA RISERVA\nIl volo è alle 9:10: concordate la sera prima con la DMC l’orario esatto, considerando anche il tratto a piedi di 20-30 minuti.","13:45–15:00":"TRANSFER DA PEREIRA A SALENTO\nIl trasferimento dura circa un’ora. Se i tempi lo consentono, possibile sosta facoltativa a Filandia, cittadina coloniale dalle case colorate. Costo indicativo: 56 USD per tutto il gruppo.","16:30–18:00":"TRAMONTO AL MIRADOR\nSe arriveremo in tempo, potremo salire al Mirador per ammirare il panorama su Salento e dintorni. Essendo la sera di Capodanno, programma e orari saranno da confermare.","19:00":"CENA DI CAPODANNO\nSalento è un paese vivace, con case colorate, ostelli, bar e ristoranti. Possibili opzioni: Café Bernabé Gourmet, La Casona (da provare la Bandeja Paisa), Camino Real, Etnia Arte y Sabor oppure il ristorante dell’ostello Viajero. Da verificare in base a disponibilità.","21:30":"DOPO CENA E FESTEGGIAMENTI\nIl centro è piccolo e si gira comodamente a piedi; ci sono numerosi bar con musica. Tra i locali più frequentati: Mojiteria Resto-bar Havana Club."},
+    flights:[{"code": "AV 9489", "frm": "Leticia", "to": "Bogotá", "dep": "09:10", "arr": "11:10", "land": false}, {"code": "AV 4895", "frm": "Bogotá", "to": "Pereira", "dep": "12:25", "arr": "13:25", "land": false}],
     schedule:[
-      ["06:30","Sveglia + colazione."],
-      ["07:30","Transfer verso aeroporto di Leticia."],
-      ["Mattina","✈️ Leticia → Bogotá → Pereira."],
-      ["Arrivo","Pranzo veloce in aeroporto se necessario."],
-      ["13:30–14:30","🚐 Transfer Pereira → Salento (~1 h)."],
-      ["14:30–16:00","Check-in e sistemazione."],
-      ["16:30–18:00","👁️ Mirador di Salento, solo se i tempi dei voli lo consentono."],
-      ["19:00","🍽️ Cena: Café Bernabé / La Casona / Camino Real / Etnia Arte y Sabor."],
-      ["21:30","🌙 Serata: Viajero, Kafé de Alma, Tejo o Mojiteria Havana Club."]
+      ["05:30", "Sveglia + colazione alla Reserva Marashá (orario da confermare con la DMC)."],
+      ["06:00", "🛶 Partenza dalla riserva verso l'aeroporto di Leticia."],
+      ["07:30", "Arrivo in aeroporto e consegna bagagli."],
+      ["09:10–11:10", "✈️ Volo AV 9489 Leticia → Bogotá."],
+      ["11:10–12:25", "Coincidenza a Bogotá e pranzo veloce in aeroporto."],
+      ["12:25–13:25", "✈️ Volo AV 4895 Bogotá → Pereira."],
+      ["13:45–15:00", "🚐 Transfer Pereira → Salento (~1 h)."],
+      ["15:00–16:15", "Check-in e sistemazione."],
+      ["16:30–18:00", "👁️ Mirador di Salento."],
+      ["19:00", "🍽️ Cena: Café Bernabé / La Casona / Camino Real / Etnia Arte y Sabor."],
+      ["21:30", "🌙 Serata: Viajero, Kafé de Alma, Tejo o Mojiteria Havana Club."]
     ],
     todo:[],
-    optional:["Sosta a Filandia durante il transfer Pereira–Salento: circa 1 h; extra indicativo 56 USD per il gruppo."],
+    optional:["Sosta a Filandia durante il transfer Pereira–Salento: circa 1 h (ritarda check-in e Mirador); extra indicativo 56 USD per il gruppo."],
     notes:["Le cucine chiudono presto: meglio cenare entro le 20:30–21:00."],
     contacts:[]
   },
@@ -1035,22 +1040,23 @@ const DAYS = [
   },
   {
     id:7, date:"2 gen", dest:"Medellín", focus:"Salento → Medellín + Comuna 13", map:"Comuna 13, Medellin, Colombia",
-    scheduleDetails:{"04:30–05:00":"TRANSFER SALENTO – MEDELLÍN\nÈ il trasferimento più lungo: partenza indicativa tra le 4:30 e le 5:00 per arrivare a Medellín verso le 11:00, dopo circa 6 ore di viaggio.","Mattina":"FOOD TOUR CON NATY\nNaty Food Tour Medellín. Orario, punto d'incontro e contatti da confermare.\n\nSi visitano luoghi simbolo come Plaza Botero, La Placita de Flórez, la Plazuela de San Ignacio e la stazione metro San Antonio, per capire lo sviluppo urbano e sociale di Medellín. Lungo il percorso la guida racconta la storia della città: migrazioni, sviluppo economico, trasformazioni sociali e, in modo contestualizzato, l'impatto del narcotraffico, sempre con taglio storico ed educativo.\n\nLa storia si vive anche a tavola: assaggi di arepas, empanadas, caffè, guarapo (succo di canna da zucchero), frutta fresca, buñuelos e altro, alla scoperta delle origini del cibo locale e del suo ruolo nell'identità paisa.","14:00–17:00":"TOUR DELLA COMUNA 13\nMeeting point: stazione metro San Javier, uscita B.\nOrario: 13:30. Durata: 2 ore e 30 minuti.\nPrezzo: 41.000 COP a persona.\nInclude: tour guidato e trasporto in autobus.","20:00":"CENA\nLe zone consigliate sono Parque Lleras e Poblado. Alcune opzioni:\n• Bastardo Restaurant – +57 310 662 8843: spazio all’aperto, cucina e drink; in posizione comoda per proseguire la serata.\n• Carmen – cucina curata, prezzi di fascia europea.\n• La Matriarca – +57 320 565 2016: ristorante tipico e spazioso nel Poblado.\n• La Matriarca F. Laurel Rooftop.","22:30":"DOPOCENA\nPer bere, ballare e fare festa, scegli la Zona Rosa e Parque Lleras, ricchi di locali e rooftop, tra cui Envy Rooftop ed Ene Rooftop. La House Provenza è uno dei locali più frequentati e resta aperto fino a tardi, anche durante la settimana."},
+    scheduleDetails:{"15:00–17:30":"TOUR DELLA COMUNA 13\nMeeting point: stazione metro San Javier, uscita B.\nDurata: 2 ore e 30 minuti.\nPrezzo: 41.000 COP a persona.\nInclude: tour guidato e trasporto in autobus.\nL’orario originale era 13:30: va spostato con l’operatore.","20:00":"CENA\nLe zone consigliate sono Parque Lleras e Poblado. Alcune opzioni:\n• Bastardo Restaurant – +57 310 662 8843: spazio all’aperto, cucina e drink; in posizione comoda per proseguire la serata.\n• Carmen – cucina curata, prezzi di fascia europea.\n• La Matriarca – +57 320 565 2016: ristorante tipico e spazioso nel Poblado.\n• La Matriarca F. Laurel Rooftop.","22:30":"DOPOCENA\nPer bere, ballare e fare festa, scegli la Zona Rosa e Parque Lleras, ricchi di locali e rooftop, tra cui Envy Rooftop ed Ene Rooftop. La House Provenza è uno dei locali più frequentati e resta aperto fino a tardi, anche durante la settimana."},
     sideCard:{title:"Altre attività possibili (da prenotare)",items:["Free tour del Poblado.","Free tour gastronomico a Medellín.","Lezione di salsa: +57 319 240 5403; costo indicativo 25.000 COP/pax + TLF."]},
+    flights:[{"code": "Via terra", "frm": "Salento", "to": "Medellín", "dep": "08:00", "arr": "13:00", "land": true}],
     schedule:[
-      ["04:00","Sveglia."],
-      ["04:30–05:00","🚐 Partenza Salento → Medellín."],
-      ["11:00","Arrivo a Medellín; deposito bagagli in hotel."],
-      ["Mattina","🍽️ Food Tour con la guida Naty (Naty Food Tour Medellín)."],
-      ["14:00–17:00","🎨 Tour Comuna 13."],
-      ["17:30–19:00","Passeggiata Poblado/Provenza."],
-      ["19:30","🍽️ Cena a La Matriarca — prenotazione confermata per 17 persone."],
-      ["22:30","🌙 Dopocena: Parque Lleras / Provenza."]
+      ["07:00", "Sveglia e colazione."],
+      ["08:00–13:00", "🚐 Transfer via terra Salento → Medellín."],
+      ["13:00–14:15", "Arrivo, deposito bagagli in hotel e pranzo veloce."],
+      ["14:15", "Spostamento alla stazione metro San Javier."],
+      ["15:00–17:30", "🎨 Tour Comuna 13 (nuovo orario da confermare con l'operatore)."],
+      ["18:00–19:00", "Passeggiata Poblado/Provenza."],
+      ["19:30", "🍽️ Cena a La Matriarca — prenotazione confermata per 17 persone."],
+      ["22:30", "🌙 Dopocena: Parque Lleras / Provenza."]
     ],
     restaurantName:"La Matriarca Medellín", restaurantMenuUrl:"https://sedemedellin.lamatriarca.com/menu-la-matriarca/", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=La+Matriarca+Calle+8+43b-62+Astorga+El+Poblado+Medellin+Colombia",
     reservation:{title:"✅ Prenotazione confermata",status:"confirmed",code:"3262990",date:"2027-01-02",time:"7:30 p. m.",people:"17",zone:"Barrio Astorga, El Poblado — Medellín",celebration:"Cena di gruppo",name:"Fabio Leonardi",reminder:"Prenotazione confermata dal locale."},
-    todo:[],
-    notes:["Il trasferimento Salento–Medellín è lungo e imprevedibile: non partire tardi.","Le stime di Google possono essere inferiori al tempo reale.","⚠️ Lavanderia: Aqua Hotel Medellín — la domenica il servizio normalmente non è disponibile; quando effettuato è risultato costoso e alcuni capi rovinati. Preferire lavanderia esterna."],
+    todo:["Spostare il tour Comuna 13 dalle 13:30 alle 15:00.","Riprogrammare o annullare il Food Tour con Naty: con l'arrivo alle 13:00 non si può fare al mattino."],
+    notes:["Il trasferimento Salento–Medellín è lungo e imprevedibile: non partire oltre le 8:00.","Le stime di Google possono essere inferiori al tempo reale.","⚠️ Lavanderia: Aqua Hotel Medellín — la domenica il servizio normalmente non è disponibile; quando effettuato è risultato costoso e alcuni capi rovinati. Preferire lavanderia esterna."],
     contacts:[["World Lion Tour / Leandro","+57 300 7776568"]],
     tourBooked:{label:"TOUR PRENOTATO",price:"30.000 COP/pax"}
   },
@@ -1085,18 +1091,23 @@ const DAYS = [
   },
   {
     id:9, date:"4 gen", dest:"Cartagena", focus:"Visita guidata con Ester + tramonto dalle mura + serata", map:"Ciudad Amurallada, Cartagena, Colombia",
+    flights:[{"code": "AV 8520", "frm": "Medellín", "to": "Cartagena", "dep": "06:40", "arr": "07:50", "land": false}],
     schedule:[
-      ["Mattina","✈️ Volo Medellín → Cartagena. Arrivare in aeroporto circa 2 h prima."],
-      ["12:00–13:00","Arrivo, transfer DMC in hotel e deposito bagagli prima della visita."],
-      ["13:00–14:00","🍽️ Pranzo."],
-      ["14:15–17:45","🧭 Visita guidata con Ester (circa 3 ore e mezza, partenza dall'hotel): quartiere di Getsemaní, centro storico, piazze, viuzze e monumenti. Costo: 500.000 COP per tutto il gruppo."],
-      ["17:45","🌅 La visita termina sulle mura: attesa e tramonto sul mare (intorno alle 17:45)."],
-      ["18:15–19:15","Rientro in hotel e tempo per prepararsi alla cena."],
-      ["19:30","🍽️ Cena al Restaurante San Valentin, Centro. Prenotazione confermata per 15 persone, intestata a Fabio Leonardi (riferimento SV07212). Indirizzo: via Vicente García, Cl. 37 #2886 6-33, Cartagena."],
-      ["22:30","🌙 Dopocena: Alquímico / Getsemaní / Mirador / Café Havana."]
+      ["03:45", "Sveglia."],
+      ["04:00", "🚐 Transfer hotel → aeroporto José María Córdova (Rionegro, circa 1 h)."],
+      ["05:00", "Arrivo in aeroporto e consegna bagagli."],
+      ["06:40–07:50", "✈️ Volo AV 8520 Medellín → Cartagena."],
+      ["08:15–09:15", "Transfer DMC in hotel e deposito bagagli."],
+      ["09:15–13:00", "Colazione e mattinata libera."],
+      ["13:00–14:00", "🍽️ Pranzo."],
+      ["14:15–17:45", "🧭 Visita guidata con Ester (circa 3 ore e mezza, partenza dall'hotel): quartiere di Getsemaní, centro storico, piazze, viuzze e monumenti. Costo: 500.000 COP per tutto il gruppo."],
+      ["17:45", "🌅 La visita termina sulle mura: attesa e tramonto sul mare."],
+      ["18:15–19:15", "Rientro in hotel e tempo per prepararsi alla cena."],
+      ["19:30", "🍽️ Cena al Restaurante San Valentin, Centro. Prenotazione confermata per 15 persone, intestata a Fabio Leonardi (riferimento SV07212). Indirizzo: via Vicente García, Cl. 37 #2886 6-33, Cartagena."],
+      ["22:30", "🌙 Dopocena: Alquímico / Getsemaní / Mirador / Café Havana."]
     ],
     scheduleDetails:{
-      "12:00–13:00":"ARRIVO E DEPOSITO BAGAGLI\nLa DMC vi accompagnerà in hotel per lasciare i bagagli e sistemarvi prima di iniziare la visita della città.",
+      "08:15–09:15":"ARRIVO E DEPOSITO BAGAGLI\nLa DMC vi accompagnerà in hotel per lasciare i bagagli. A quest’ora le camere potrebbero non essere pronte.",
       "14:15–17:45":"VISITA GUIDATA CON ESTER\nContatto: Ester · +57 315 667 7611. Partenza dall'hotel dove alloggerete a Cartagena, per circa 3 ore e mezza. Si visitano il quartiere di Getsemaní e il centro storico, con piazze, viuzze e monumenti, e si finisce sulle mura per aspettare il tramonto, intorno alle 17:45. Costo: 500.000 COP per tutto il gruppo (circa 140 €).\n\nEl Centro era storicamente il quartiere delle famiglie più agiate; San Diego era abitato soprattutto da commercianti e borghesia."
     },
     afterDinnerTheme:"purple",
@@ -1132,23 +1143,23 @@ const DAYS = [
   },
   {
     id:10, date:"5 gen", dest:"San Andrés", focus:"Cartagena → San Andrés + mare", map:"Spratt Bay, San Andres, Colombia",
+    flights:[{"code": "LA 4367", "frm": "Cartagena", "to": "San Andrés", "dep": "11:37", "arr": "13:02", "land": false}],
     schedule:[
-      ["07:00","Colazione."],
-      ["08:00","Transfer hotel → aeroporto."],
-      ["09:00","Arrivo in aeroporto."],
-      ["Mattina","✈️ Volo Cartagena → San Andrés."],
-      ["Arrivo","⚠️ Pagamento Tarjeta de Turismo: circa 153.000 COP/pax cash (tariffa 2026, da riconfermare a gennaio)."],
-      ["12:00","Transfer verso hotel."],
-      ["13:00","🍽️ Pranzo."],
-      ["14:30–17:30","🏖️ Spratt Bay: mare e relax."],
-      ["18:00","🌅 Tramonto."],
-      ["20:00","🍽️ Cena da Bocca de Oro — prenotazione in sospeso per 17 persone."],
-      ["22:30","🌙 Serata: Coco Loco / Typical / Caribbean / Neptuno / Island Dream / Lighthouse."]
+      ["07:30", "Colazione."],
+      ["09:00", "🚐 Transfer hotel → aeroporto."],
+      ["09:30", "Arrivo in aeroporto, ⚠️ acquisto della Tarjeta de Turismo (circa 153.000 COP/pax) e consegna bagagli."],
+      ["11:37–13:02", "✈️ Volo LA 4367 Cartagena → San Andrés."],
+      ["13:45", "🚐 Transfer verso hotel."],
+      ["14:15", "🍽️ Pranzo."],
+      ["15:30–17:45", "🏖️ Spratt Bay: mare e relax."],
+      ["18:00", "🌅 Tramonto."],
+      ["20:00", "🍽️ Cena da Bocca de Oro — prenotazione in sospeso per 17 persone."],
+      ["22:30", "🌙 Serata: Coco Loco / Typical / Caribbean / Neptuno / Island Dream / Lighthouse."]
     ],
     restaurantName:"Bocca de Oro", restaurantMenuUrl:"https://idmenu.club/boccadeoro/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaf6ZjXQ6e9lqG6t-XymCKuAvyZ9bZmdA8nAuznmqY10V56vtjoZEjAfoHOtNQ_aem_-bqw8F_8FIn89JEGyIm2Kg", restaurantMapsUrl:"https://maps.google.com/maps?saddr=&daddr=Av%20Francisco%20Newball%20Frente%20Al%20Parque%20La%20Baracuda,%20San%20Andres,%20Isola%20di%20San%20Andr%C3%A9s%20880001%20Colombia@12.581213,-81.69283",
     reservation:{title:"⚠️ Prenotazione in sospeso",status:"pending",date:"2027-01-05",time:"8:00 p. m.",people:"17",zone:"Av. Francisco Newball, frente al Parque La Baracuda — San Andrés, Colombia",celebration:"Cena di gruppo",name:"Fabio Leonardi",reminder:"Prenotazione in attesa di conferma da parte del ristorante."},
     todo:[],
-    notes:["L'aeroporto è molto vicino al centro, circa 800 m.","In base all'orario di arrivo si può aggiungere un'attività extra."],
+    notes:["La Tarjeta de Turismo si compra a Cartagena prima di imbarcarsi.","L'aeroporto è molto vicino al centro, circa 800 m.","In base all'orario di arrivo si può aggiungere un'attività extra."],
     contacts:[]
   },
   {
@@ -1290,26 +1301,27 @@ const STEP_ROUTES={
    27:[["q","Cerro de Monserrate","Cerro de Monserrate, Bogotá, Colombia"]],
    30:[["dir","Monserrate → Andrés D.C.","Estación Teleférico Monserrate, Bogotá, Colombia","4.6664071,-74.0544076","driving"]],
    31:[["q","Andrés D.C.","4.6664071,-74.0544076"]]},
-3:{1:[["dir","Hotel → aeroporto El Dorado",BOG,"El Dorado International Airport, Bogotá, Colombia","driving"]],
-   2:[["q","Aeroporto di Leticia","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
-   4:[["dir","Aeroporto → glamping","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia","Finca Mambea, Leticia, Amazonas, Colombia","driving"]],
-   5:[["q","Casa del Conocimiento Wibuku","Casa del Conocimiento Wibuku El Ojo del Jaguar Leticia Amazonas"]]},
+3:{2:[["dir", "Hotel → aeroporto El Dorado", "La Candelaria, Bogotá, Colombia", "El Dorado International Airport, Bogotá, Colombia", "driving"]],
+   4:[["q", "Aeroporto di Leticia", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
+   6:[["dir", "Aeroporto → glamping", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia", "Finca Mambea, Leticia, Amazonas, Colombia", "driving"]]},
 4:{1:[["dir","Leticia → Riserva Marasha","Leticia, Amazonas, Colombia","Reserva Natural Marasha, Amazonas, Colombia","driving"]],
    3:[["q","Riserva Marasha","Reserva Natural Marasha, Amazonas, Colombia"]]},
-5:{1:[["q","Aeroporto di Leticia","Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
-   2:[["q","Aeroporto di Pereira","Aeropuerto Internacional Matecaña, Pereira, Colombia"]],
-   4:[["dir","Pereira → Salento","Aeropuerto Internacional Matecaña, Pereira, Colombia","Salento, Quindío, Colombia","driving"]],
-   6:[["dir","Plaza → Mirador di Salento",SAL,"Mirador de Salento, Quindío, Colombia","walking"]],
-   7:[["q","Café Bernabé","Café Bernabé Salento Quindío"],["q","La Casona","La Casona Salento Quindío Carrera 6 5-42"],["q","Camino Real","Camino Real Salento Quindío"],["q","Etnia Arte y Sabor","Etnia Arte y Sabor Salento Quindío"]],
-   8:[["q","Viajero","Viajero Salento Quindío"],["q","Kafé de Alma","Kafé de Alma Salento Quindío"],["q","Mojiteria Havana Club","Mojiteria Havana Club Salento Quindío"]]},
+5:{1:[["dir", "Riserva Marashá → aeroporto", "Reserva Natural Marasha, Amazonas, Colombia", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia", "driving"]],
+   3:[["q", "Aeroporto di Leticia", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
+   5:[["q", "Aeroporto di Pereira", "Aeropuerto Internacional Matecaña, Pereira, Colombia"]],
+   6:[["dir", "Pereira → Salento", "Aeropuerto Internacional Matecaña, Pereira, Colombia", "Salento, Quindío, Colombia", "driving"]],
+   8:[["dir","Plaza → Mirador di Salento",SAL,"Mirador de Salento, Quindío, Colombia","walking"]],
+   9:[["q","Café Bernabé","Café Bernabé Salento Quindío"],["q","La Casona","La Casona Salento Quindío Carrera 6 5-42"],["q","Camino Real","Camino Real Salento Quindío"],["q","Etnia Arte y Sabor","Etnia Arte y Sabor Salento Quindío"]],
+   10:[["q","Viajero","Viajero Salento Quindío"],["q","Kafé de Alma","Kafé de Alma Salento Quindío"],["q","Mojiteria Havana Club","Mojiteria Havana Club Salento Quindío"]]},
 6:{1:[["q","Piazza di Salento",SAL]],
    2:[["dir","Salento → Valle del Cocora (Jeep)",SAL,"Valle del Cocora, Salento, Quindío, Colombia","driving"]],
    3:[["q","Valle del Cocora","Valle del Cocora, Salento, Quindío, Colombia"]],
    5:[["dir","Cocora → Finca El Ocaso","Valle del Cocora, Salento, Quindío, Colombia","Finca El Ocaso, Salento, Quindío, Colombia","driving"]],
    7:[["dir","Finca → Salento","Finca El Ocaso, Salento, Quindío, Colombia",SAL,"driving"]],
    8:[["q","La Casona","La Casona, Carrera 6 No 5-42, Salento, Quindío, Colombia"]]},
-7:{1:[["dir","Salento → Medellín","Salento, Quindío, Colombia","Medellín, Colombia","driving"]],
-   4:[["dir","Verso Comuna 13",MED,"Comuna 13, Medellín, Colombia","driving"]],
+7:{1:[["dir", "Salento → Medellín", "Salento, Quindío, Colombia", "Medellín, Colombia", "driving"]],
+   3:[["dir", "Verso San Javier", "Provenza, El Poblado, Medellín, Colombia", "Estación San Javier, Medellín, Colombia", "transit"]],
+   4:[["q", "Comuna 13", "Comuna 13, Medellín, Colombia"]],
    5:[["dir","Passeggiata Provenza → Parque Lleras","Provenza, El Poblado, Medellín, Colombia","Parque Lleras, Medellín, Colombia","walking"]],
    6:[["q","La Matriarca","La Matriarca Calle 8 43b-62 Astorga El Poblado Medellin Colombia"]],
    7:[["q","Parque Lleras","Parque Lleras, Medellín, Colombia"]]},
@@ -1320,18 +1332,19 @@ const STEP_ROUTES={
    6:[["q","Giro in barca – diga","paseo en barco embalse Guatapé"]],
    7:[["dir","Guatapé → Medellín","Guatapé, Antioquia, Colombia","Medellín, Colombia","driving"]],
    8:[["q","Bastardo Provenza","Bastardo Provenza Medellín"]]},
-9:{0:[["q","Aeroporto di Cartagena","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
-   1:[["dir","Aeroporto → Centro storico","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia",CTG,"driving"]],
-   3:[["dir","Giro Ciudad Amurallada",CTG,"Getsemaní, Cartagena, Colombia","walking",["Plaza de San Pedro Claver, Cartagena, Colombia","Plaza de Bolívar, Cartagena, Colombia","Plaza de la Trinidad, Getsemaní, Cartagena, Colombia"]]],
-   4:[["q","Mura di Cartagena (tramonto)","Murallas de Cartagena, Cartagena, Colombia"]],
-   6:[["q","Restaurante San Valentín","Restaurante San Valentin Cartagena Calle 37 2-886"]],
-   7:[["q","Alquímico","Alquímico Cartagena"],["q","Café Havana","Café Havana Getsemaní Cartagena"],["q","Getsemaní","Getsemaní, Cartagena, Colombia"]]},
-10:{1:[["q","Aeroporto di Cartagena","Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
-   3:[["q","Aeroporto di San Andrés","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]],
-   5:[["dir","Aeroporto → Spratt Bight","Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia",SAN,"driving"]],
-   7:[["q","Spratt Bay","Spratt Bay, San Andrés, Colombia"]],
-   9:[["q","Bocca de Oro","Bocca de Oro San Andrés"]],
-   10:[["q","Coco Loco","Coco Loco San Andrés"],["q","Neptuno","Neptuno Club San Andrés"],["q","Island Dream","Island Dream San Andrés"]]},
+9:{1:[["dir", "Hotel → aeroporto", "Provenza, El Poblado, Medellín, Colombia", "Aeropuerto Internacional José María Córdova, Rionegro, Colombia", "driving"]],
+   3:[["q", "Aeroporto di Cartagena", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia"]],
+   4:[["dir", "Aeroporto → Centro storico", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia", "Torre del Reloj, Cartagena, Colombia", "driving"]],
+   7:[["dir","Giro Ciudad Amurallada",CTG,"Getsemaní, Cartagena, Colombia","walking",["Plaza de San Pedro Claver, Cartagena, Colombia","Plaza de Bolívar, Cartagena, Colombia","Plaza de la Trinidad, Getsemaní, Cartagena, Colombia"]]],
+   8:[["q","Mura di Cartagena (tramonto)","Murallas de Cartagena, Cartagena, Colombia"]],
+   10:[["q","Restaurante San Valentín","Restaurante San Valentin Cartagena Calle 37 2-886"]],
+   11:[["q","Alquímico","Alquímico Cartagena"],["q","Café Havana","Café Havana Getsemaní Cartagena"],["q","Getsemaní","Getsemaní, Cartagena, Colombia"]]},
+10:{1:[["dir", "Hotel → aeroporto", "Torre del Reloj, Cartagena, Colombia", "Aeropuerto Internacional Rafael Núñez, Cartagena, Colombia", "driving"]],
+   3:[["q", "Aeroporto di San Andrés", "Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia"]],
+   4:[["dir", "Aeroporto → Spratt Bight", "Aeropuerto Internacional Gustavo Rojas Pinilla, San Andrés, Colombia", "Spratt Bight, San Andrés, Colombia", "driving"]],
+   6:[["q","Spratt Bay","Spratt Bay, San Andrés, Colombia"]],
+   8:[["q","Bocca de Oro","Bocca de Oro San Andrés"]],
+   9:[["q","Coco Loco","Coco Loco San Andrés"],["q","Neptuno","Neptuno Club San Andrés"],["q","Island Dream","Island Dream San Andrés"]]},
 11:{1:[["q","Muelle de la Policía","Muelle turístico de la Policía, San Andrés, Colombia"]],
    3:[["q","Johnny Cay","Johnny Cay, San Andrés, Colombia"]],
    4:[["q","Cayo Acuario","Cayo Acuario, San Andrés, Colombia"],["q","Haynes Cay","Haynes Cay, San Andrés, Colombia"]],
@@ -1541,13 +1554,20 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
     ${[3,4].includes(d.id) ? `
     <div class="note-box" style="margin:18px 0;">
       <strong>Nota organizzativa — Day 3 e Day 4</strong><br>
-      Il programma di queste due giornate può essere invertito, sia per quanto riguarda le attività sia per gli alloggi, in base alle condizioni climatiche o a qualsiasi altro fattore non prevedibile in anticipo.
+      Gli alloggi di queste due notti possono essere invertiti in base alle condizioni climatiche o ad altri fattori non prevedibili. Le attività del Day 4 non possono essere anticipate al Day 3, perché si atterra a Leticia alle 16:50.
     </div>` : ``}
 
     ${[3,4].includes(d.id) ? `
     <div class="note-box" style="margin:18px 0;">
       <strong>Consigli per l'Amazzonia</strong><br>
       È consigliato avere almeno 50 € in contanti per ogni evenienza. In generale, in Amazzonia il telefono non prende sempre, ma le strutture sono dotate di Wi-Fi.
+    </div>` : ``}
+
+    ${d.flights ? `
+    <div class="note-box flight-box" style="margin:18px 0; padding:16px 18px; border:2px solid #F59120; background:rgba(245,145,45,.14); border-radius:14px; line-height:1.55;">
+      <strong style="display:block; color:#c66a0a; font-size:15px;">${d.flights.some(f=>!f.land) ? "✈️ VOLI DEL GIORNO" : "🚐 TRASFERIMENTO DEL GIORNO"}</strong>
+      ${d.flights.map(f=>`<div style="margin-top:10px;"><b>${f.code} · ${f.frm} → ${f.to}</b><br>Partenza <b>${f.dep}</b> · Arrivo <b>${f.arr}</b></div>`).join("")}
+      <div style="margin-top:10px; font-size:13px;">🎒 Bagaglio: oggetto personale + valigia in stiva da 23 kg</div>
     </div>` : ``}
 
     <div class="grid">
