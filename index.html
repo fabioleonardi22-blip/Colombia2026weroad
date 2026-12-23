@@ -847,6 +847,7 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
       <div class="side-card flight-card">
         <h4>Voli interni e check-in</h4>
         <ul>
+          <li><b>⏰ Fai il check-in online 48 ore prima di ogni volo</b>, compreso quello di andata.</li>
           <li>Presentarsi in aeroporto con almeno <b>90 minuti di anticipo</b> per i voli domestici; ricontrollare sempre l'orario indicato dal vettore e dal voucher.</li>
           <li>Effettuare il <b>check-in online appena disponibile</b>: è fortemente consigliato per ridurre il rischio di problemi legati all'overbooking.</li>
           <li>Per le prenotazioni Avianca gestite tramite agenzia: scaricare l'app Avianca. Al meeting iniziale verrà condiviso il PNR riportato nei voucher, comune ai passeggeri e alle tratte incluse nella stessa prenotazione.</li>
@@ -1593,6 +1594,15 @@ tabsHtml += DAYS.map(d=>`<button class="tab-btn" data-tab="${d.id}" onclick="sel
 tabsEl.innerHTML = tabsHtml;
 
 // Day panels
+const CHECKIN = {
+  1:["AV 9408 Bogotá → Leticia del 29 dic: dalle 14:45 di oggi."],
+  3:["AV 9489 Leticia → Bogotá del 31 dic: dalle 09:10 di oggi.","AV 4895 Bogotá → Pereira del 31 dic: dalle 12:25 di oggi."],
+  7:["AV 8520 Medellín → Cartagena del 4 gen: dalle 06:40 di oggi."],
+  8:["LA 4367 Cartagena → San Andrés del 5 gen: dalle 11:37 di oggi."],
+  11:["Chi riparte l'8 gen: fate il check-in del vostro volo."],
+  12:["Chi riparte il 9 gen: fate il check-in del vostro volo."],
+  13:["Chi riparte il 10 o l'11 gen: fate il check-in 48 ore prima del volo."]
+};
 const dayPanelsEl = document.getElementById('dayPanels');
 dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
   const prev = DAYS[idx-1];
@@ -1624,6 +1634,11 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
       È consigliato avere almeno 50 € in contanti per ogni evenienza. In generale, in Amazzonia il telefono non prende sempre, ma le strutture sono dotate di Wi-Fi.
     </div>` : ``}
 
+    ${CHECKIN[d.id] ? `
+    <div class="note-box" style="margin:18px 0; padding:16px 18px; border:2px solid #D93025; background:#FDECEA; border-radius:14px; line-height:1.55;">
+      <strong style="display:block; color:#B3261E; font-size:15px;">⏰ CHECK-IN ONLINE · 48 ORE PRIMA DEL VOLO</strong>
+      ${CHECKIN[d.id].map(t=>`<div style="margin-top:8px;">${t}</div>`).join("")}
+    </div>` : ""}
     ${d.flights ? `
     <div class="note-box flight-box" style="margin:18px 0; padding:16px 18px; border:2px solid #F59120; background:rgba(245,145,45,.14); border-radius:14px; line-height:1.55;">
       <strong style="display:block; color:#c66a0a; font-size:15px;">${d.flights.some(f=>!f.land) ? "✈️ VOLI DEL GIORNO" : "🚐 TRASFERIMENTO DEL GIORNO"}</strong>
