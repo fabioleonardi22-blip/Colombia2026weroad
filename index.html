@@ -599,6 +599,11 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
   .home-section-head h3,.home-section h3,.merged-head h3,
   .destination-body h4,.zone-card h4{font-size:22px!important}
 }
+  .tickets{max-width:1040px; margin:32px auto; padding:0 24px;}
+  .tickets p{color:var(--text-soft); margin:6px 0 16px;}
+  .ticket-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px;}
+  .ticket-btn{display:block; padding:12px 16px; border-radius:10px; background:var(--navy); color:var(--sand); text-decoration:none; font-weight:600; text-align:center;}
+  .ticket-btn:hover{background:var(--coral-deep);}
 </style>
 <style>
 /* Orologi Colombia / Italia nell'hero */
@@ -855,6 +860,29 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
   </div>
 
   <div id="dayPanels"></div>
+  <section class="tickets" id="biglietti">
+    <h3>I tuoi biglietti aerei</h3>
+    <p>Tocca il tuo nome e inserisci la password ricevuta dal coordinatore.</p>
+    <div class="ticket-grid">
+      <a class="ticket-btn" href="biglietti/ballor-denise.pdf" target="_blank" rel="noopener">Ballor Denise</a>
+      <a class="ticket-btn" href="biglietti/bevilacqua-viola.pdf" target="_blank" rel="noopener">Bevilacqua Viola</a>
+      <a class="ticket-btn" href="biglietti/cacciamani-ilaria.pdf" target="_blank" rel="noopener">Cacciamani Ilaria</a>
+      <a class="ticket-btn" href="biglietti/ciaccio-katia.pdf" target="_blank" rel="noopener">Ciaccio Katia</a>
+      <a class="ticket-btn" href="biglietti/colloca-riccardo.pdf" target="_blank" rel="noopener">Colloca Riccardo</a>
+      <a class="ticket-btn" href="biglietti/de-carvalho-claudia.pdf" target="_blank" rel="noopener">De Carvalho Claudia</a>
+      <a class="ticket-btn" href="biglietti/de-donatis-domenico.pdf" target="_blank" rel="noopener">De Donatis Domenico</a>
+      <a class="ticket-btn" href="biglietti/di-leonardo-maria-teresa.pdf" target="_blank" rel="noopener">Di Leonardo Maria Teresa</a>
+      <a class="ticket-btn" href="biglietti/fraboni-angela.pdf" target="_blank" rel="noopener">Fraboni Angela</a>
+      <a class="ticket-btn" href="biglietti/grimaldi-antonina-serena.pdf" target="_blank" rel="noopener">Grimaldi Antonina Serena</a>
+      <a class="ticket-btn" href="biglietti/leonardi-fabio.pdf" target="_blank" rel="noopener">Leonardi Fabio</a>
+      <a class="ticket-btn" href="biglietti/mazzaracca-eleonora.pdf" target="_blank" rel="noopener">Mazzaracca Eleonora</a>
+      <a class="ticket-btn" href="biglietti/orsi-davide.pdf" target="_blank" rel="noopener">Orsi Davide</a>
+      <a class="ticket-btn" href="biglietti/portaluri-fabio.pdf" target="_blank" rel="noopener">Portaluri Fabio</a>
+      <a class="ticket-btn" href="biglietti/sciortino-onofrio-marco.pdf" target="_blank" rel="noopener">Sciortino Onofrio Marco</a>
+      <a class="ticket-btn" href="biglietti/stucchi-daniela.pdf" target="_blank" rel="noopener">Stucchi Daniela</a>
+      <a class="ticket-btn" href="biglietti/trani-gianpaolo.pdf" target="_blank" rel="noopener">Trani Gianpaolo</a>
+    </div>
+  </section>
 </main>
 
 <footer>Colombia Expedition · Travel Diary Operativo — documento interno per il coordinatore di viaggio.</footer>
