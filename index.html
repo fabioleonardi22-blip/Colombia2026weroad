@@ -1627,7 +1627,7 @@ dayPanelsEl.innerHTML = DAYS.map((d,idx)=>{
       ${d.topNote}
     </div>` : ``}
 
-    ${[3,4].includes(d.id) ? `
+    ${d.id===4 ? `
     <div class="note-box" style="margin:18px 0;">
       <strong>Nota organizzativa — Day 3 e Day 4</strong><br>
       Gli alloggi di queste due notti possono essere invertiti in base alle condizioni climatiche o ad altri fattori non prevedibili. Le attività del Day 4 non possono essere anticipate al Day 3, perché si atterra a Leticia alle 16:50.
