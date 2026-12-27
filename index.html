@@ -896,13 +896,13 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
 <script>
 const DAYS = [
   {
-    id:1, date:"27 dic", dest:"Bogotá", focus:"Arrivo + La Candelaria + cena di benvenuto", map:"Plaza Bolivar, Bogota, Colombia", restaurantName:"Origen Bistró", restaurantMenuUrl:"https://www.origenbistro.com/menu/", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=Origen+Bistro+Carrera+4+12C-94+La+Candelaria+Bogota+Colombia",
+    id:1, date:"27 dic", dest:"Bogotá", focus:"Arrivo + cena di benvenuto da Andrés D.C.", map:"4.6664071,-74.0544076", restaurantName:"Andrés D.C.", restaurantMenuUrl:"https://www.andrescarnederes.com/wp-content/uploads/2026/10/menudc_compressed.pdf", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=4.6664071%2C-74.0544076",
     schedule:[
       ["13:00–18:00", "🛬 Arrivi scaglionati, transfer in hotel e check-in dalle 15:00."],
       ["18:00–18:30", "🤝 Meeting point del gruppo nella hall dell’albergo."],
-      ["18:45–19:45", "🚕 Transfer Andes Plaza → La Candelaria (circa 13 km, 40–60 minuti stimati). Per 17 persone servono 4–5 auto."],
-      ["20:00", "🍽️ Cena di benvenuto da Origen Bistró: prenotazione confermata. Presentarsi 15 minuti prima."],
-      ["22:30", "🌙 Dopocena: valutiamo insieme se uscire. Rientro in hotel dalla Candelaria: circa 35–45 minuti."]
+      ["19:20–19:45", "🚕 Dall'hotel ad Andrés D.C., Zona T (10–20 minuti). Per 17 persone servono 4–5 auto."],
+      ["20:00", "🎉 Cena di benvenuto e serata da Andrés D.C. — Calle 82 #12-21, Zona T. Presentarsi 15 minuti prima."],
+      ["22:30", "🌙 Dopocena: valutiamo insieme se uscire. Rientro in hotel dalla Zona T: circa 10–20 minuti."]
     ],
     preMeetingNote:"Tenendo presente gli arrivi scaglionati, il check-in alle 15:00 e il fuso orario, i suggerimenti sono di riposarsi o fare una passeggiata nei dintorni dell'hotel (il centro storico dista 40–60 minuti). Chi arriva prima può coordinarsi con gli altri per un caffè o una birra.",
     afterDinnerNote:"Avendo due sere in città, troveremo la soluzione migliore anche considerando il fuso orario.",
@@ -910,25 +910,26 @@ const DAYS = [
       ["Gaira Café Cumbia House","Bar con musica dal vivo.","https://www.google.com/maps/search/?api=1&query=Gaira+Caf%C3%A9+Cumbia+House+Bogot%C3%A1"],
       ["THEATRON","Locale molto grande con varie piste da ballo.","https://www.google.com/maps/search/?api=1&query=THEATRON+Bogot%C3%A1"]
     ],
-    todo:["Prenotare la cena di benvenuto. Origen Bistró: WA +57 310 5548665.","Alternative: Casa Matilde Cocina & Whisky (+57 321 2223272) e Gato Gris."],
+    todo:["Confermare con Andrés D.C. (+57 315 3559096) lo spostamento della cena al 27 dicembre, ore 20:00, 17 persone.","Alternative: Casa Matilde Cocina & Whisky (+57 321 2223272) e Gato Gris."],
     notes:["Uber è consigliato per gli spostamenti.","Macondo fornisce una SIM colombiana inclusa, da trovare direttamente in hotel."],
-    contacts:[["Origen Bistró","+57 310 5548665"],["Casa Matilde","+57 321 2223272"]],
+    contacts:[["Menù Andrés D.C. (PDF)","https://www.andrescarnederes.com/wp-content/uploads/2026/10/menudc_compressed.pdf"],["Andrés D.C.","+57 315 3559096"],["Andrés D.C. — posizione","Google Maps: 4.6664071, -74.0544076"],["Casa Matilde","+57 321 2223272"]],
     reservation:{
-      title:"Tu reserva está confirmada.",
+      title:"⚠️ Cambio data da confermare",
+      status:"pending",
       name:"Fabio Leonardi",
       date:"2026-12-27",
       time:"8:00 p. m.",
       people:"17",
       note:"Sin notas adicionales",
-      phone:"+393397578967",
-      code:"BEDB1AD4",
-      reminder:"Recuerda llegar 15 minutos antes de la hora reservada.",
-      zone:"La Candelaria — Bogotá",
+      phone:"+57 316 5264781 / +57 317 3656026",
+      code:"SV07212 (prenotazione originale: 28/12)",
+      reminder:"La prenotazione originale era per il 28 dicembre alle 19:45: in attesa di conferma del ristorante per la nuova data.",
+      zone:"Zona T — Bogotá",
       celebration:"Cena di gruppo"
     }
   },
   {
-    id:2, date:"28 dic", dest:"Bogotá", focus:"Centro storico + cultura + Monserrate + Andrés D.C.", map:"Cerro de Monserrate, Bogota, Colombia", restaurantName:"Andrés D.C.", restaurantMenuUrl:"https://www.andrescarnederes.com/wp-content/uploads/2026/10/menudc_compressed.pdf", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=4.6664071%2C-74.0544076",
+    id:2, date:"28 dic", dest:"Bogotá", focus:"Centro storico + cultura + Monserrate + Origen Bistró", map:"Cerro de Monserrate, Bogota, Colombia", restaurantName:"Origen Bistró", restaurantMenuUrl:"https://www.origenbistro.com/menu/", restaurantMapsUrl:"https://www.google.com/maps/search/?api=1&query=Origen+Bistro+Carrera+4+12C-94+La+Candelaria+Bogota+Colombia",
     schedule:[
       ["06:15", "⏰ Sveglia."],
       ["06:45–07:30", "🍳 Colazione."],
@@ -961,14 +962,14 @@ const DAYS = [
       ["15:40–16:00", "📸 Ultime foto e avvio della discesa. Con questo anticipo si può anche restare fino al tramonto (17:53), spostando in avanti discesa e trasferimento: la cena è alle 19:45."],
       ["16:00–17:00", "🚠 Discesa in teleferica/funicolare: tempo indicativo, da tenere flessibile in base alla fila."],
       ["17:00–18:10", "🚕 Rientro da Monserrate all'hotel Andes Plaza (50–70 minuti stimati)."],
-      ["19:20–19:45", "🚕 Dall'hotel ad Andrés D.C., Zona T (10–20 minuti)."],
-      ["19:45", "🎉 Cena e serata da Andrés D.C. — Calle 82 #12-21, Zona T."]
+      ["18:30–19:30", "🚕 Transfer Andes Plaza → Origen Bistró, La Candelaria (circa 13 km, 40–60 minuti stimati). Per 17 persone servono 4–5 auto."],
+      ["19:45", "🍽️ Cena da Origen Bistró — Carrera 4 #12C-94, La Candelaria. Rientro in hotel: circa 35–45 minuti."]
     ],
     scheduleDetails:{"09:00":"BOGOTÁ HIGHLIGHTS BIKE TOUR (PREPAGATO)\nPrenotazione ID: PEBOG1238489 · stato: programmato · 28 dicembre 2026, ore 09:00.\nPunto di ritrovo: Cra. 3 #12-42, La Candelaria, Bogotá. Totale pagato: 1.126.000 COP.\nOrari delle 19 tappe sotto: stima indicativa su un tour di circa 4 ore (09:00–13:00), da verificare con l'organizzatore. Se il tour dura di più, pranzo e Monserrate vanno spostati."},
     todo:[
       "Acquistare in anticipo i biglietti online per il 28 dicembre: <a href=\"https://tiquetes.monserrate.co/\" target=\"_blank\" rel=\"noopener\">tiquetes.monserrate.co</a> (selezionare andata e ritorno e l'orario disponibile).",
       "Per 17 persone, verificare disponibilità e modalità di acquisto per il gruppo; il biglietto online riduce il tempo allo sportello ma non dà priorità alla fila d'imbarco.",
-      "Confermare la prenotazione da Andrés D.C. per le 19:45.",
+      "Confermare con Origen Bistró (WA +57 310 5548665) lo spostamento della cena al 28 dicembre, ore 19:45, 17 persone.",
       "Il Museo del Oro resta escluso perché il 28 dicembre è lunedì ed è chiuso."
     ],
     notes:[
@@ -977,18 +978,19 @@ const DAYS = [
       "Il biglietto online permette di andare direttamente alla fila d'imbarco senza passare dalla biglietteria; non equivale a un accesso prioritario alla cabina.",
       "Museo Botero: ingresso gratuito."
     ],
-    contacts:[["Menù Andrés D.C. (PDF)","https://www.andrescarnederes.com/wp-content/uploads/2026/10/menudc_compressed.pdf"],["Andrés D.C.","+57 315 3559096"],["Andrés D.C. — posizione","Google Maps: 4.6664071, -74.0544076"],["Breaking Borders — Viviana Calabazo","+57 314 2455916"],["Beyond Colombia — Nicolás","+57 313 2147092"],["Lamprea Tours — Luis","+57 310 240 5415"]],
+    contacts:[["Origen Bistró","+57 310 5548665"],["Breaking Borders — Viviana Calabazo","+57 314 2455916"],["Beyond Colombia — Nicolás","+57 313 2147092"],["Lamprea Tours — Luis","+57 310 240 5415"]],
     reservation:{
-      title:"¡La mesa está lista y el corazón contento por tu llegada!",
+      title:"⚠️ Cambio data da confermare",
+      status:"pending",
       name:"Fabio Leonardi",
       date:"2026-12-28",
-      time:"07:45 pm",
+      time:"7:45 p. m.",
       people:"17",
       note:"Sin notas adicionales",
-      phone:"+57 316 5264781 / +57 317 3656026",
-      code:"SV07212",
-      reminder:"Recuerda llegar 15 minutos antes de la hora de tu reserva.",
-      zone:"Zona T — Bogotá",
+      phone:"+393397578967",
+      code:"BEDB1AD4 (prenotazione originale: 27/12)",
+      reminder:"La prenotazione originale era per il 27 dicembre alle 20:00: in attesa di conferma del ristorante per la nuova data.",
+      zone:"La Candelaria — Bogotá",
       celebration:"Cena di gruppo"
     }
   },
@@ -1279,8 +1281,8 @@ function googleDirectionsEmbed(o,d,w=[]){
   return "https://www.google.com/maps?output=embed&q="+parts.join("%20to%20");
 }
 const GOOGLE_ROUTES={
-1:["Andes Plaza, Ak 15 #100-11, Bogotá, Colombia","Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia",[]],
-2:["Andes Plaza, Ak 15 #100-11, Bogotá, Colombia","Andrés D.C., Zona T, Calle 82, Bogotá, Colombia",["Cra. 3 #12-42, La Candelaria, Bogotá, Colombia","Estación Teleférico Monserrate, Bogotá, Colombia"]],
+1:["Andes Plaza, Ak 15 #100-11, Bogotá, Colombia","Andrés D.C., Zona T, Calle 82, Bogotá, Colombia",[]],
+2:["Andes Plaza, Ak 15 #100-11, Bogotá, Colombia","Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia",["Cra. 3 #12-42, La Candelaria, Bogotá, Colombia","Estación Teleférico Monserrate, Bogotá, Colombia"]],
 3:["El Dorado International Airport, Bogotá, Colombia","Leticia, Amazonas, Colombia",[]],
 4:["Leticia, Amazonas, Colombia","Reserva Natural Marasha, Amazonas, Colombia",[]],
 5:["Leticia, Amazonas, Colombia","Salento, Quindío, Colombia",["El Dorado International Airport, Bogotá, Colombia","Matecaña International Airport, Pereira, Colombia"]],
@@ -1331,8 +1333,8 @@ function dayHotelHtml(id){
 }
 const STEP_ROUTES={
 1:{0:[["dir","Aeroporto → hotel Andes Plaza","El Dorado International Airport, Bogotá, Colombia","Andes Plaza, Ak 15 #100-11, Bogotá, Colombia","driving"]],
-   2:[["dir", "Hotel → Origen Bistró", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia", "driving"]],
-   3:[["q", "Origen Bistró", "Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia"]],
+   2:[["dir", "Hotel → Andrés D.C.", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "4.6664071,-74.0544076", "driving"]],
+   3:[["q", "Andrés D.C.", "4.6664071,-74.0544076"]],
    4:[["q","Gaira Café Cumbia House","Gaira Café Cumbia House Bogotá"],["q","THEATRON","THEATRON Bogotá"]]},
 2:{2:[["dir", "Hotel → bike point", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "Cra. 3 #12-42, La Candelaria, Bogotá, Colombia", "driving"]],
    3:[["url","Bike Tour su Maps","https://maps.app.goo.gl/CHo3KStB7gzQbWip7"],["dir","Percorso in bici · parte 1 (tappe 1-10)","Cra. 3 #12-42, La Candelaria, Bogotá, Colombia","Café de la Fonda, Bogotá, Colombia","bicycling",["Plazoleta del Chorro de Quevedo, Bogotá, Colombia", "Museo Botero, Bogotá, Colombia", "Museo Nacional de Colombia, Bogotá, Colombia", "Plaza de Bolívar, Bogotá, Colombia", "Plaza San Victorino, Bogotá, Colombia", "Parque Renacimiento, Bogotá, Colombia", "Botero sculpture Bogotá, Bogotá, Colombia", "Plaza de mercado Paloquemao, Bogotá, Colombia", "Barrio Egipto, Bogotá, Colombia"]],["dir","Percorso in bici · parte 2 (tappe 10-19 e rientro)","Café de la Fonda, Bogotá, Colombia","Cra. 3 #12-42, La Candelaria, Bogotá, Colombia","bicycling",["Barrio La Merced, Bogotá, Colombia", "Parque Tercer Milenio, Bogotá, Colombia", "Universidad Nacional de Colombia, Bogotá, Colombia", "Plaza Che Guevara Universidad Nacional, Bogotá, Colombia", "Parque Simón Bolívar, Bogotá, Colombia", "Plaza de Toros La Santamaría, Bogotá, Colombia", "Plaza de Lourdes, Bogotá, Colombia", "Graffiti Calle 26, Bogotá, Colombia", "Calle 26 Parque Independencia, Bogotá, Colombia"]]],
@@ -1360,8 +1362,8 @@ const STEP_ROUTES={
    25:[["dir","Candelaria → Monserrate","La Candelaria, Bogotá, Colombia","Estación Teleférico Monserrate, Bogotá, Colombia","driving"]],
    27:[["q","Cerro de Monserrate","Cerro de Monserrate, Bogotá, Colombia"]],
    30:[["dir", "Monserrate → hotel", "Estación Teleférico Monserrate, Bogotá, Colombia", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "driving"]],
-   31:[["dir", "Hotel → Andrés D.C.", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "4.6664071,-74.0544076", "driving"]],
-   32:[["q", "Andrés D.C.", "4.6664071,-74.0544076"]]},
+   31:[["dir", "Hotel → Origen Bistró", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia", "driving"]],
+   32:[["q", "Origen Bistró", "Origen Bistró, Carrera 4 12C-94, La Candelaria, Bogotá, Colombia"]]},
 3:{2:[["dir", "Hotel → aeroporto El Dorado", "Andes Plaza, Ak 15 #100-11, Bogotá, Colombia", "El Dorado International Airport, Bogotá, Colombia", "driving"]],
    4:[["q", "Aeroporto di Leticia", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia"]],
    6:[["dir", "Aeroporto → glamping", "Aeropuerto Internacional Alfredo Vásquez Cobo, Leticia, Colombia", "Eco Hostel Renase, Km 10.5 vía Tarapacá, Leticia, Colombia", "driving"]]},
