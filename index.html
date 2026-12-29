@@ -381,6 +381,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .fx-rate{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:6px;font-size:11.5px;font-weight:600;color:#1b2a3a}
 .fx-rate input{width:62px;font-size:12px;padding:3px 6px}
 .fx-rate small{display:none}
+.fx-info{margin-top:5px;font-size:10px;line-height:1.35;color:#5b6b7a}
+.fx-info a{color:inherit;text-decoration:underline}
 @media(max-width:520px){.fx-hero{max-width:none}}
 
 /* Pulsante lingua IT / ES (Google Translate) */
@@ -644,9 +646,10 @@ body{font-size:var(--type-body)!important;line-height:1.6;font-weight:400!import
     <div class="fx-row">
     <label>Euro<input id="fxEur" type="number" inputmode="decimal" min="0" step="any" value="100"></label>
     <span class="fx-eq">=</span>
-    <label>Pesos (COP)<input id="fxCop" type="number" inputmode="decimal" min="0" step="any" value="360000"></label>
+    <label>Pesos (COP)<input id="fxCop" type="number" inputmode="decimal" min="0" step="any" value="364000"></label>
     </div>
-    <label class="fx-rate">1 € = <input id="fxRate" type="number" inputmode="decimal" min="1" step="any" value="3600"> COP <small>tasso indicativo, modificabile</small></label>
+    <label class="fx-rate">1 € = <input id="fxRate" type="number" inputmode="decimal" min="1" step="any" value="3640"> COP <small>tasso indicativo, modificabile</small></label>
+    <div class="fx-info"><span id="fxStatus" role="status">Tasso indicativo</span> · <a id="fxSource" href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-start"><a class="lang-btn photo-btn" href="https://t.me/+xTWHDHdyZ1Y1YzU8" target="_blank" rel="noopener">📸 FOTO DI VIAGGIO</a>
     <a id="langBtn" class="lang-btn" href="#" rel="noopener">🌐 Español</a></div>
@@ -1471,13 +1474,59 @@ function renderScheduleWithRoutes(d){
 (function(){
   const eur=document.getElementById('fxEur'), cop=document.getElementById('fxCop'), rate=document.getElementById('fxRate');
   if(!eur||!cop||!rate) return;
-  const fmt=n=>new Intl.NumberFormat('it-IT',{maximumFractionDigits:0}).format(n);
-  const r=()=>Math.max(parseFloat(rate.value)||3600,1);
-  function table(){}
-  eur.addEventListener('input',()=>{cop.value=Math.round((parseFloat(eur.value)||0)*r());});
-  cop.addEventListener('input',()=>{eur.value=Math.round(((parseFloat(cop.value)||0)/r())*100)/100;});
-  rate.addEventListener('input',()=>{cop.value=Math.round((parseFloat(eur.value)||0)*r());table();});
-  cop.value=Math.round((parseFloat(eur.value)||0)*r()); table();
+  const status=document.getElementById('fxStatus'), source=document.getElementById('fxSource');
+  const KEY='fxCopDaily', RETRY=10*60*1000;
+  let lastEdited='eur', manualDay='', busy=false, lastTry=0, saved=null;
+  const r=()=>Math.max(parseFloat(rate.value)||3640,1);
+  const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Bogota',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const dm=d=>d.slice(8,10)+'/'+d.slice(5,7);
+  const recalc=()=>{
+    if(lastEdited==='cop') eur.value=Math.round(((parseFloat(cop.value)||0)/r())*100)/100;
+    else cop.value=Math.round((parseFloat(eur.value)||0)*r());
+  };
+  eur.addEventListener('input',()=>{lastEdited='eur';recalc();});
+  cop.addEventListener('input',()=>{lastEdited='cop';recalc();});
+  rate.addEventListener('input',()=>{manualDay=today();status.textContent='Tasso inserito a mano';recalc();});
+
+  // Verifica giornaliera: una volta al giorno (ora colombiana) per ogni telefono,
+  // con fonte di riserva; senza rete resta l'ultimo tasso salvato.
+  const SOURCES=[
+    {name:'Rates By Exchange Rate API',link:'https://www.exchangerate-api.com',url:'https://open.er-api.com/v6/latest/EUR',
+     read:j=>({rate:j.rates.COP,date:new Date(j.time_last_update_unix*1000).toISOString().slice(0,10)})},
+    {name:'Currency API',link:'https://github.com/fawazahmed0/exchange-api',url:'https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/eur.min.json',
+     read:j=>({rate:j.eur.cop,date:j.date})}
+  ];
+  const valid=x=>!!x&&typeof x.rate==='number'&&x.rate>1000&&x.rate<20000&&/^\d{4}-\d\d-\d\d$/.test(x.date);
+  function show(){
+    if(!valid(saved)||manualDay===today()) return;
+    rate.value=Math.round(saved.rate);
+    status.textContent='Tasso del '+dm(saved.date)+(saved.checked===today()?' · verificato oggi':' · da aggiornare');
+    const src=SOURCES[saved.src]||SOURCES[0];
+    source.textContent=src.name; source.href=src.link;
+    recalc();
+  }
+  async function check(){
+    if(busy||(saved&&saved.checked===today())||Date.now()-lastTry<RETRY) return;
+    busy=true; lastTry=Date.now();
+    for(let i=0;i<SOURCES.length;i++){
+      const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),8000);
+      try{
+        const res=await fetch(SOURCES[i].url,{cache:'no-cache',signal:ctl.signal});
+        if(!res.ok) throw new Error(res.status);
+        const x=SOURCES[i].read(await res.json());
+        if(!valid(x)) throw new Error('tasso non valido');
+        saved={rate:x.rate,date:x.date,src:i,checked:today()};
+        try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}
+        break;
+      }catch(e){}finally{clearTimeout(timer);}
+    }
+    busy=false; show();
+  }
+  try{const x=JSON.parse(localStorage.getItem(KEY));if(valid(x)) saved=x;}catch(e){}
+  recalc(); show(); check();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) check();});
+  window.addEventListener('online',()=>{lastTry=0;check();});
+  setInterval(check,15*60*1000);
 })();
 
 
